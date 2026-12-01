@@ -309,6 +309,8 @@ class Cell:
             store=self.store,
             classifier=classifier,
             classify_deadline_mono_ns=classify_deadline_mono_ns,
+            freshness_ns=dict(self.policy.body.freshness_ns),
+            read_mono_ns=lambda: self.clock.now().mono_ns,
         )
         self._note_sensors(fused, now)
         for observation in fused.observations:
@@ -421,8 +423,20 @@ class Cell:
                 None if snap is None else snap.snapshot_id,
                 proposal.proposal_id,
             )
+        # The durable write can take the rest of the suggestion's life.
+        # Re-read the clock and do not hand over bytes that have already expired.
+        now_after = self.clock.now().mono_ns
+        if now_after > verdict.valid_until_mono_ns:
+            self.last_reason = Reason.EXPIRED
+            return TickResult(
+                False,
+                Reason.EXPIRED,
+                "DENY",
+                None if snap is None else snap.snapshot_id,
+                proposal.proposal_id,
+            )
         adapter = self._adapter_for(proposal.action.type)
-        delivered = adapter.deliver(verdict.payload, verdict.payload_digest, head.time.mono_ns)
+        delivered = adapter.deliver(verdict.payload, verdict.payload_digest, now_after)
         if not delivered:
             self._adapter_failed(head.time, proposal, verdict.payload_digest)
             self.last_reason = None
@@ -487,6 +501,7 @@ class Cell:
             intended_adapter_id=adapter_id,
             intended_port_kind=port_kind,
             elapsed_ns=elapsed_ns,
+            events_contiguous=not self.bus.lost,
         )
 
     def make_proposal(
@@ -582,6 +597,7 @@ class Cell:
             auto_mode=fused.auto_mode,
             approved_point_id=fused.approved_point_id,
             model_digest=fused.model_digest,
+            sensor_observed_mono_ns=fused.sensor_observed_mono_ns,
         )
 
     def _note_sensors(self, fused: FusionOutput, now: TimeBase) -> None:

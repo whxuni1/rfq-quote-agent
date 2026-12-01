@@ -102,7 +102,10 @@ def decide(
         return Deny(evidence)
     if proposal.confidence_millis < body.confidence_floor(action):
         return Deny(Reason.LOW_CONFIDENCE)
-    if now > proposal.valid_until_mono_ns:
+    # Policy life is the maximum. A longer claimed valid_until is not
+    # releasable, and the payload bytes are not rewritten to shorten it.
+    life_end = snapshot.time.mono_ns + body.suggestion_lifetime_ns
+    if proposal.valid_until_mono_ns > life_end or now > proposal.valid_until_mono_ns:
         return Deny(Reason.EXPIRED)
     payload = canonical_payload(proposal)
     digest = hashlib.sha256(payload).hexdigest()
@@ -228,6 +231,8 @@ def _snapshot_problem(
         return Reason.STALE_SNAPSHOT
     if snapshot.time.epoch_id != head.time.epoch_id:
         return Reason.STALE_SNAPSHOT
+    if proposal.action.type in config.motion_actions and not head.events_contiguous:
+        return Reason.STALE_SNAPSHOT
     if (
         snapshot.calibration_id != policy.body.calibration_id
         or snapshot.frame_id != policy.body.frame_id
@@ -293,9 +298,9 @@ def _evidence(
     if action in config.goal_actions:
         return _goal_evidence(proposal, snapshot, policy, config, now_mono)
     if action in config.hold_actions or action == "SUGGEST_SPEED_CAP":
-        return _hold_evidence(proposal, snapshot, config, now_mono)
+        return _hold_evidence(proposal, snapshot, policy, config, now_mono)
     if action in config.notice_actions:
-        return _tracks_fresh(proposal, snapshot, now_mono)
+        return _tracks_fresh(proposal, snapshot, policy, config, now_mono)
     return Reason.ACTION_FORBIDDEN
 
 
@@ -306,9 +311,11 @@ def _goal_evidence(
     config: GateConfig,
     now_mono: int,
 ) -> str | None:
-    lidar_ok = snapshot.sensor_state(config.lidar_id) == "OK"
-    camera_ok = snapshot.sensor_state(config.camera_id) == "OK"
-    pose_ok = snapshot.sensor_state(config.pose_id) == "OK"
+    lidar_ok = _reading_ok(snapshot, config.lidar_id, now_mono, _bound(policy, "LIDAR"))
+    camera_ok = _reading_ok(snapshot, config.camera_id, now_mono, _bound(policy, "CAMERA"))
+    pose_ok = _reading_ok(
+        snapshot, config.pose_id, now_mono, _bound(policy, "ENCODER_READBACK")
+    )
     if policy.body.goal_pose_requires_dual_modality:
         if not lidar_ok or not camera_ok:
             return Reason.SENSOR_ABSENT
@@ -321,45 +328,89 @@ def _goal_evidence(
     if not pose_ok:
         return Reason.STALE_TRACK
     # Unknown fence state is not closed. A fresh "open" reading is not closed either.
-    if snapshot.sensor_state(config.fence_id) != "OK" or snapshot.fence_closed is not True:
+    if (
+        not _reading_ok(snapshot, config.fence_id, now_mono, _bound(policy, "DISCRETE"))
+        or snapshot.fence_closed is not True
+    ):
         return Reason.SENSOR_ABSENT
     if snapshot.auto_mode is not True:
         return Reason.SENSOR_ABSENT
     part = snapshot.track(config.part_track_id)
-    if part is None or not _is_fresh(part, now_mono):
+    if part is None or not _is_fresh(part, now_mono, _part_bound(policy)):
         return Reason.STALE_TRACK
-    return _tracks_fresh(proposal, snapshot, now_mono)
+    return _tracks_fresh(proposal, snapshot, policy, config, now_mono)
 
 
 def _hold_evidence(
     proposal: Proposal,
     snapshot: WorldSnapshot,
+    policy: PolicyBundle,
     config: GateConfig,
     now_mono: int,
 ) -> str | None:
-    if snapshot.sensor_state(config.pose_id) != "OK":
+    if not _reading_ok(
+        snapshot, config.pose_id, now_mono, _bound(policy, "ENCODER_READBACK")
+    ):
         return Reason.STALE_TRACK
-    if snapshot.sensor_state(config.fence_id) != "OK" or snapshot.fence_closed is not True:
+    if (
+        not _reading_ok(snapshot, config.fence_id, now_mono, _bound(policy, "DISCRETE"))
+        or snapshot.fence_closed is not True
+    ):
         return Reason.SENSOR_ABSENT
     if snapshot.auto_mode is not True:
         return Reason.SENSOR_ABSENT
-    return _tracks_fresh(proposal, snapshot, now_mono)
+    requested = dict(proposal.action.params).get("approved_point_id", "")
+    if snapshot.approved_point_id is None:
+        return Reason.STALE_TRACK
+    if requested != snapshot.approved_point_id:
+        return Reason.PARAM_OUT_OF_BOUNDS
+    return _tracks_fresh(proposal, snapshot, policy, config, now_mono)
 
 
 def _tracks_fresh(
     proposal: Proposal,
     snapshot: WorldSnapshot,
+    policy: PolicyBundle,
+    config: GateConfig,
     now_mono: int,
 ) -> str | None:
     for track_id in proposal.depends_on_tracks:
         track = snapshot.track(track_id)
-        if track is None or not _is_fresh(track, now_mono):
+        if track is None or not _is_fresh(track, now_mono, _track_bound(track, policy, config)):
             return Reason.STALE_TRACK
     return None
 
 
-def _is_fresh(track: Track, now_mono: int) -> bool:
+def _is_fresh(track: Track, now_mono: int, bound_ns: int) -> bool:
     if track.freshness != "FRESH":
         return False
     age = now_mono - track.last_time.mono_ns
-    return 0 <= age <= track.fresh_bound_ns
+    return 0 <= age <= min(track.fresh_bound_ns, bound_ns)
+
+
+def _reading_ok(snapshot: WorldSnapshot, sensor_id: str, now_mono: int, bound_ns: int) -> bool:
+    """OK at publication is not enough. The reading itself must still be fresh."""
+    if snapshot.sensor_state(sensor_id) != "OK":
+        return False
+    observed = snapshot.sensor_observed_mono(sensor_id)
+    if observed is None:
+        return False
+    age = now_mono - observed
+    return 0 <= age <= bound_ns
+
+
+def _bound(policy: PolicyBundle, name: str) -> int:
+    try:
+        return policy.body.freshness(name)
+    except KeyError:
+        return 0
+
+
+def _part_bound(policy: PolicyBundle) -> int:
+    return min(_bound(policy, "LIDAR"), _bound(policy, "CAMERA"))
+
+
+def _track_bound(track: Track, policy: PolicyBundle, config: GateConfig) -> int:
+    if track.track_id == config.part_track_id:
+        return _part_bound(policy)
+    return track.fresh_bound_ns

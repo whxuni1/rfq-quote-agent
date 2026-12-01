@@ -224,12 +224,19 @@ class WorldSnapshot:
     auto_mode: bool | None
     approved_point_id: str | None
     model_digest: str | None
+    sensor_observed_mono_ns: tuple[tuple[str, int], ...] = ()
 
     def sensor_state(self, sensor_id: str) -> str:
         for sid, state in self.sensor_states:
             if sid == sensor_id:
                 return state
         return "MISSING"
+
+    def sensor_observed_mono(self, sensor_id: str) -> int | None:
+        for sid, observed in self.sensor_observed_mono_ns:
+            if sid == sensor_id:
+                return observed
+        return None
 
     def track(self, track_id: str) -> Track | None:
         for track in self.tracks:
@@ -292,6 +299,7 @@ class AuditHead:
     intended_adapter_id: str
     intended_port_kind: str
     elapsed_ns: int = 0
+    events_contiguous: bool = True
 
     def __post_init__(self) -> None:
         if len(self.prev_hash) != 32:

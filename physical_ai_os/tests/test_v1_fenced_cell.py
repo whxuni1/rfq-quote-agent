@@ -20,14 +20,15 @@ from physical_ai_os.kernel.budgets import (
     FRESH_CAMERA_NS,
     FRESH_FENCE_NS,
     FRESH_LIDAR_NS,
+    FRESH_POSE_NS,
     GATE_BUDGET_NS,
     HOLDOVER_LIMIT_NS,
     SUGGESTION_LIFETIME_NS,
 )
 from physical_ai_os.kernel.gate import decide
 from physical_ai_os.kernel.policy import sign_policy
-from physical_ai_os.kernel.records import PortKind, Reason, SyncState, TimeBase
-from physical_ai_os.kernel.timebase import ClockStepError
+from physical_ai_os.kernel.records import Deny, Permit, PortKind, Reason, SyncState, TimeBase
+from physical_ai_os.kernel.timebase import Clock, ClockStepError
 from physical_ai_os.robot.adapter import (
     ExpiryAwarePort,
     run_expiry_experiment,
@@ -478,6 +479,143 @@ def test_realtime_sources_do_not_import_network_clients() -> None:
                 stripped = line.strip()
                 if stripped.startswith(("import ", "from ")):
                     assert not any(token in stripped for token in banned)
+
+
+def test_pose_and_fence_are_rechecked_against_their_own_bounds(cell: Cell) -> None:
+    assert step(cell).released is True
+    cell.clock.advance(FRESH_POSE_NS + 10_000_000)
+    verdict = cell.judge(cell.make_proposal("SUGGEST_GOAL_POSE"))
+    assert isinstance(verdict, Deny)
+    assert verdict.reason == Reason.STALE_TRACK
+
+
+def test_claimed_life_longer_than_policy_is_expired(cell: Cell) -> None:
+    assert step(cell).released is True
+    claimed = cell.make_proposal("SUGGEST_GOAL_POSE", valid_until_mono_ns=100_000_000_000)
+    verdict = cell.judge(claimed)
+    assert isinstance(verdict, Deny)
+    assert verdict.reason == Reason.EXPIRED
+    released = cell.release(claimed)
+    assert released.released is False
+    assert released.reason == Reason.EXPIRED
+    assert len(cell.suggestion_port.goal_payloads) == 1
+
+
+def test_hold_must_name_the_readback_approved_point(cell: Cell) -> None:
+    assert step(cell).released is True
+    other = cell.make_proposal(
+        "SUGGEST_HOLD",
+        params=(("approved_point_id", "not-approved"),),
+    )
+    verdict = cell.judge(other)
+    assert isinstance(verdict, Deny)
+    assert verdict.reason == Reason.PARAM_OUT_OF_BOUNDS
+    matching = cell.make_proposal("SUGGEST_HOLD")
+    assert isinstance(cell.judge(matching), Permit)
+
+
+def test_lost_events_stop_a_direct_release(cell: Cell) -> None:
+    assert step(cell).released is True
+    cell.bus.mark_lost()
+    result = cell.release(cell.make_proposal("SUGGEST_GOAL_POSE"))
+    assert result.released is False
+    assert result.reason == Reason.STALE_SNAPSHOT
+    assert cell.permit_count == 1
+
+
+def test_classifier_past_its_deadline_does_not_attach(cell: Cell) -> None:
+    class Slow:
+        weight_digest = "late"
+
+        def classify(self, features: bytes) -> tuple[str, float]:
+            assert features
+            cell.clock.advance(20_000_000)
+            return ("BOLT", 0.99)
+
+    cell.clock.advance(CADENCE_NS)
+    started = cell.clock.now().mono_ns
+    result = cell.tick(
+        station_samples(cell.clock.now()),
+        classifier=Slow(),
+        classify_deadline_mono_ns=started + 1_000_000,
+    )
+    assert result.released is True
+    assert cell.snapshot is not None
+    assert cell.snapshot.model_digest is None
+    assert cell.last_proposal is not None
+    assert cell.last_proposal.model_digest is None
+
+
+def test_locked_clock_extrapolates_between_samples() -> None:
+    clock = Clock(synced_ns=1000, uncertainty_ns=100, epoch_id="epoch-1")
+    clock.advance(50)
+    now = clock.now()
+    assert now.mono_ns == 50
+    assert now.synced_ns == 1050
+    assert now.sync_state is SyncState.LOCKED
+
+
+def test_fsync_that_outlives_the_suggestion_is_not_delivered(
+    cell: Cell,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    assert step(cell).released is True
+    proposal = cell.make_proposal("SUGGEST_GOAL_POSE")
+    original = AuditLog._write_durable
+
+    def slow(self: AuditLog, line: bytes) -> None:
+        cell.clock.advance(300_000_000)
+        original(self, line)
+
+    monkeypatch.setattr(AuditLog, "_write_durable", slow)
+    result = cell.release(proposal)
+    assert result.released is False
+    assert result.reason == Reason.EXPIRED
+    assert cell.permit_count == 1
+    assert len(cell.suggestion_port.goal_payloads) == 1
+
+
+def test_port_write_error_is_not_a_transmission(
+    tmp_path: Path,
+    signing_key: Ed25519PrivateKey,
+) -> None:
+    class Boom:
+        def accept(self, payload: bytes, now_ns: int) -> None:
+            del payload, now_ns
+            raise OSError("port disconnected")
+
+        def active(self, now_ns: int) -> bytes | None:
+            del now_ns
+            return None
+
+    built = build_cell(
+        audit_path=tmp_path / "audit.log",
+        signing_key=signing_key,
+        expiry_experiment_passed=True,
+        command_port=Boom(),
+    )
+    result = step(built)
+    assert result.released is False
+    assert built.permit_count == 0
+    assert built.suggestion_port.transmissions == 0
+    assert built.suggestion_port.goal_payloads == []
+    assert any(record.type == "AdapterWriteFailed" for record in built.audit.records)
+
+
+def test_tighter_policy_freshness_is_enforced(
+    cell: Cell,
+    signing_key: Ed25519PrivateKey,
+) -> None:
+    assert step(cell).released is True
+    tighter = tuple(
+        (name, 1_000_000 if name == "CAMERA" else bound)
+        for name, bound in cell.policy.body.freshness_ns
+    )
+    cell.activate(sign_policy(replace(cell.policy.body, freshness_ns=tighter), signing_key))
+    denied = step(cell, camera=False)
+    assert denied.released is False
+    assert denied.reason == Reason.SENSOR_ABSENT
+    assert cell.permit_count == 1
 
 
 def station_clock() -> TimeBase:

@@ -128,6 +128,15 @@ class SuggestionAdapter:
             return False
         if proposal_id in self._sent:
             return False
+        if (
+            self.port is not None
+            and self.port_kind is PortKind.RECOMMENDATION
+            and action != "OPERATOR_NOTICE"
+        ):
+            try:
+                self.port.accept(payload, now_mono_ns)
+            except OSError:
+                return False
         self._sent.add(proposal_id)
         self.transmissions += 1
         self._last = (payload, digest)
@@ -137,12 +146,6 @@ class SuggestionAdapter:
             self.hold_payloads.append(payload)
         elif action == "OPERATOR_NOTICE":
             self.notices.append(payload)
-        if (
-            self.port is not None
-            and self.port_kind is PortKind.RECOMMENDATION
-            and action != "OPERATOR_NOTICE"
-        ):
-            self.port.accept(payload, now_mono_ns)
         return True
 
     def resend_last(self, now_mono_ns: int) -> int:

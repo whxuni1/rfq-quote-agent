@@ -45,7 +45,11 @@ class Clock:
         self._mono += delta_ns
 
     def now(self) -> TimeBase:
-        synced = self._synced if self._state is SyncState.LOCKED else None
+        # While LOCKED, site time moves with the monotonic clock between
+        # synchronization samples. The jump check uses the same extrapolation.
+        synced: int | None = None
+        if self._state is SyncState.LOCKED and self._last_synced_ns is not None:
+            synced = self._last_synced_ns + (self._mono - self._last_sample_mono)
         return TimeBase(
             mono_ns=self._mono,
             synced_ns=synced,

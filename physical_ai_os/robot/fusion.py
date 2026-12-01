@@ -11,6 +11,7 @@ classification and the geometric pose can still stand.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -74,6 +75,7 @@ class FusionOutput:
     observations: tuple[Observation, ...]
     tracks: tuple[Track, ...]
     sensor_states: tuple[tuple[str, str], ...]
+    sensor_observed_mono_ns: tuple[tuple[str, int], ...]
     fence_closed: bool | None
     auto_mode: bool | None
     approved_point_id: str | None
@@ -103,6 +105,8 @@ class Fuser:
         store: dict[bytes, bytes],
         classifier: LocalClassifier | None = None,
         classify_deadline_mono_ns: int | None = None,
+        freshness_ns: Mapping[str, int] | None = None,
+        read_mono_ns: Callable[[], int] | None = None,
     ) -> FusionOutput:
         observations: list[Observation] = []
         invalid: set[str] = set()
@@ -117,11 +121,12 @@ class Fuser:
             if observation.quality == "OK":
                 self._last_ok[sample.sensor_id] = _Memory(observation, sample.payload)
 
+        bounds = _freshness_bounds(freshness_ns)
         states = {
-            LIDAR_ID: self._health(LIDAR_ID, now, FRESH_LIDAR_NS, invalid),
-            CAMERA_ID: self._health(CAMERA_ID, now, FRESH_CAMERA_NS, invalid),
-            CONTROLLER_ID: self._health(CONTROLLER_ID, now, FRESH_POSE_NS, invalid),
-            FENCE_ID: self._health(FENCE_ID, now, FRESH_FENCE_NS, invalid),
+            LIDAR_ID: self._health(LIDAR_ID, now, bounds["LIDAR"], invalid),
+            CAMERA_ID: self._health(CAMERA_ID, now, bounds["CAMERA"], invalid),
+            CONTROLLER_ID: self._health(CONTROLLER_ID, now, bounds["ENCODER_READBACK"], invalid),
+            FENCE_ID: self._health(FENCE_ID, now, bounds["DISCRETE"], invalid),
         }
         lidar = self._last_ok.get(LIDAR_ID) if states[LIDAR_ID] == "OK" else None
         camera = self._last_ok.get(CAMERA_ID) if states[CAMERA_ID] == "OK" else None
@@ -144,6 +149,7 @@ class Fuser:
             now,
             classify_deadline_mono_ns,
             geometry_ok,
+            read_mono_ns,
         )
         if classified is not None:
             label, confidence_millis, model_digest = classified
@@ -173,7 +179,7 @@ class Fuser:
                     source_obs_ids=(lidar.observation.obs_id, camera.observation.obs_id),
                     last_time=older,
                     freshness=freshness,
-                    fresh_bound_ns=min(FRESH_LIDAR_NS, FRESH_CAMERA_NS),
+                    fresh_bound_ns=min(bounds["LIDAR"], bounds["CAMERA"]),
                 )
             )
 
@@ -190,10 +196,17 @@ class Fuser:
             fence_closed = _fields(fence_mem.payload).get("closed") == "1"
 
         ordered = tuple(sorted(states.items()))
+        observed = tuple(
+            sorted(
+                (sensor_id, memory.observation.time.mono_ns)
+                for sensor_id, memory in self._last_ok.items()
+            )
+        )
         return FusionOutput(
             observations=tuple(observations),
             tracks=tuple(tracks),
             sensor_states=ordered,
+            sensor_observed_mono_ns=observed,
             fence_closed=fence_closed,
             auto_mode=auto_mode,
             approved_point_id=approved,
@@ -248,6 +261,7 @@ def _classify(
     now: TimeBase,
     deadline_mono_ns: int | None,
     geometry_ok: bool,
+    read_mono_ns: Callable[[], int] | None = None,
 ) -> tuple[str, int, str] | None:
     """Return label, confidence millis, and weight digest. Never a verdict."""
     if classifier is None or not geometry_ok:
@@ -255,6 +269,9 @@ def _classify(
     if deadline_mono_ns is not None and now.mono_ns > deadline_mono_ns:
         return None
     label, confidence = classifier.classify(lidar_payload + b"\n" + camera_payload)
+    after_mono = now.mono_ns if read_mono_ns is None else read_mono_ns()
+    if deadline_mono_ns is not None and after_mono > deadline_mono_ns:
+        return None
     if not isinstance(label, str):
         return None
     millis = int(round(float(confidence) * 1000))
@@ -263,6 +280,18 @@ def _classify(
     if millis > 1000:
         millis = 1000
     return label, millis, classifier.weight_digest
+
+
+def _freshness_bounds(freshness_ns: Mapping[str, int] | None) -> dict[str, int]:
+    bounds = {
+        "LIDAR": FRESH_LIDAR_NS,
+        "CAMERA": FRESH_CAMERA_NS,
+        "ENCODER_READBACK": FRESH_POSE_NS,
+        "DISCRETE": FRESH_FENCE_NS,
+    }
+    if freshness_ns is not None:
+        bounds.update(freshness_ns)
+    return bounds
 
 
 def _fields(payload: bytes) -> dict[str, str]:
