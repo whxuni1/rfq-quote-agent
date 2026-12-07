@@ -2,6 +2,7 @@
 
 from rfq_agent.schemas.cost import CostRollup, NRELine
 from rfq_agent.schemas.gates import GateDecision, GateType, ReviewDecision
+from rfq_agent.schemas.gold import GoldCase, GoldCostLine, GoldNreItem, GoldRisk
 from rfq_agent.schemas.quote import (
     AssumptionsDoc,
     CostBreakdownLine,
@@ -18,6 +19,10 @@ __all__ = [
     "CostRollup",
     "GateDecision",
     "GateType",
+    "GoldCase",
+    "GoldCostLine",
+    "GoldNreItem",
+    "GoldRisk",
     "NRELine",
     "QuoteDraft",
     "QuoteLetter",

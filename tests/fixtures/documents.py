@@ -39,7 +39,7 @@ def build_pdf(text: str) -> bytes:
     for index, lines in enumerate(pages):
         commands = ["BT", "/F1 9 Tf", "48 790 Td", "12 TL"]
         for row_index, line in enumerate(lines):
-            shown = line.replace("\\", "\\\\").replace("(", "\\)").replace(")", "\\)")
+            shown = _pdf_literal(line)
             if row_index == 0:
                 commands.append(f"({shown}) Tj")
             else:
@@ -62,15 +62,23 @@ def build_pdf(text: str) -> bytes:
     return _pdf_bytes(objects, next_id - 1)
 
 
+def _pdf_literal(text: str) -> str:
+    """Escape a PDF literal string. Backslash first, then both parentheses."""
+    return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
 def pdf_text(data: bytes) -> str:
-    """Recover parenthesized Tj strings. Enough to assert the synthetic banner."""
+    """Recover parenthesized Tj strings, including escaped parentheses and backslashes."""
     raw = data.decode("latin-1")
     found: list[str] = []
     index = 0
-    while True:
+    while index < len(raw):
         start = raw.find("(", index)
         if start < 0:
             break
+        if _escaped(raw, start):
+            index = start + 1
+            continue
         chars: list[str] = []
         cursor = start + 1
         while cursor < len(raw):
@@ -86,6 +94,15 @@ def pdf_text(data: bytes) -> str:
         found.append("".join(chars))
         index = cursor + 1
     return "\n".join(found)
+
+
+def _escaped(raw: str, index: int) -> bool:
+    count = 0
+    cursor = index - 1
+    while cursor >= 0 and raw[cursor] == "\\":
+        count += 1
+        cursor -= 1
+    return count % 2 == 1
 
 
 def build_xlsx(rows: list[list[str]]) -> bytes:

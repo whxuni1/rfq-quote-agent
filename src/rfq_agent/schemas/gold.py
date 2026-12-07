@@ -1,7 +1,10 @@
-"""Gold-file contract for one synthetic bid case."""
+"""Gold-file contract for one synthetic bid case.
+
+This is a cross-module schema: the scorer and the fixture assembler both use it.
+"""
 
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,7 +18,9 @@ class GoldCostLine(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     line_no: str
+    qty_per: Decimal = Field(gt=0)
     unit_price: Decimal = Field(ge=0)
+    extended_price: Decimal = Field(ge=0)
     rel_tolerance: Decimal = Field(ge=0)
     part_desc_contains: str | None = None
 
@@ -78,7 +83,7 @@ class GoldCase(BaseModel):
     quote_validity_days: int = Field(ge=0)
 
     @model_validator(mode="after")
-    def gates_partition_the_enum(self) -> "GoldCase":
+    def gates_partition_the_enum(self) -> Self:
         fired = set(self.gates_must_fire)
         blocked = set(self.gates_must_not_fire)
         if fired & blocked:

@@ -21,37 +21,49 @@
   "cost_lines": [
     {
       "line_no": "0",
+      "qty_per": "1",
       "unit_price": "60.7046",
+      "extended_price": "60.7046",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "10",
+      "qty_per": "1",
       "unit_price": "51.0440",
+      "extended_price": "51.0440",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "20",
+      "qty_per": "1",
       "unit_price": "4.9842",
+      "extended_price": "4.9842",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "30",
+      "qty_per": "1",
       "unit_price": "1.2874",
+      "extended_price": "1.2874",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "40",
+      "qty_per": "1",
       "unit_price": "2.3949",
+      "extended_price": "2.3949",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "50",
+      "qty_per": "1",
       "unit_price": "0.4941",
+      "extended_price": "0.4941",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     }

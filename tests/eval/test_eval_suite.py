@@ -6,6 +6,9 @@ Reference quotes are hand-built from the fixture cost identity. No model is call
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from decimal import Decimal
 from pathlib import Path
 
@@ -20,7 +23,7 @@ from tests.fixtures.assemble import GENERATED_AT, build_quote
 from tests.fixtures.build_fixtures import write_lab
 from tests.fixtures.catalog import CASE_BY_ID, CASES
 from tests.fixtures.costing import leaf_unit_price, q
-from tests.fixtures.documents import pdf_text, read_xlsx_rows
+from tests.fixtures.documents import build_pdf, pdf_text, read_xlsx_rows
 
 CASE_IDS = [case.case_id for case in CASES]
 
@@ -116,7 +119,9 @@ def test_gold_costs_match_fixture_leaf_formula(case_id: str) -> None:
         assert isinstance(line, dict)
         if line["line_no"] not in leaves:
             assert line["line_no"] == "0"
+            assert Decimal(str(line["qty_per"])) == Decimal("1")
             assert Decimal(str(line["unit_price"])) == piece_cost
+            assert Decimal(str(line["extended_price"])) == piece_cost
             continue
         src = leaves[line["line_no"]]
         unit = leaf_unit_price(
@@ -124,7 +129,10 @@ def test_gold_costs_match_fixture_leaf_formula(case_id: str) -> None:
             Decimal(str(src["processing_cost"])),
             Decimal(str(src["supplier_margin_rate"])),
         )
+        qty = Decimal(str(src["qty_per"]))
+        assert Decimal(str(line["qty_per"])) == qty
         assert Decimal(str(line["unit_price"])) == unit
+        assert Decimal(str(line["extended_price"])) == q(qty * unit)
 
 
 def test_case_intents_are_explicit() -> None:
@@ -261,6 +269,36 @@ def test_builder_matches_committed_files(tmp_path: Path) -> None:
             assert (tmp_path / rel).read_bytes() == (ROOT / rel).read_bytes()
 
 
+def test_pdf_round_trip_parentheses_and_backslashes() -> None:
+    sample = r"Temperature (operating): -40 to 85 C \ path"
+    recovered = pdf_text(build_pdf(sample))
+    assert sample in recovered
+
+
+def test_scorer_fails_when_cost_line_quantity_changes() -> None:
+    quote = build_quote(CASE_BY_ID["case01_simple_pcba"])
+    lines = []
+    for line in quote.cost_breakdown.line_items:
+        if line.line_no != "30":
+            lines.append(line)
+            continue
+        qty = Decimal("200")
+        lines.append(
+            line.model_copy(
+                update={
+                    "qty_per": qty,
+                    "extended_price": q(qty * line.unit_price),
+                }
+            )
+        )
+    sheet = quote.cost_breakdown.model_copy(update={"line_items": lines})
+    bad = quote.model_copy(update={"cost_breakdown": sheet})
+    result = score_quote(bad, _gold("case01_simple_pcba"))
+    assert result.passed is False
+    assert any(failure.check == "cost_line_qty" for failure in result.failures)
+    assert any(failure.check == "cost_line_extended_price" for failure in result.failures)
+
+
 def test_scorer_fails_when_piece_price_is_outside_tolerance() -> None:
     quote = build_quote(CASE_BY_ID["case01_simple_pcba"])
     bad = quote.model_copy(update={"piece_price": Decimal("0.0001")})
@@ -312,6 +350,26 @@ def test_scorer_reports_invalid_quote_json() -> None:
     result = score_quote({"not": "a quote"}, _gold("case01_simple_pcba"))
     assert result.passed is False
     assert result.failures[0].check == "quote_schema"
+
+
+def test_documented_scorer_module_runs() -> None:
+    env = os.environ.copy()
+    env["PYTHONPATH"] = str(ROOT / "src")
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "rfq_agent.eval.score",
+            str(REFERENCES / "case01_simple_pcba.json"),
+            str(GOLDEN / "case01_simple_pcba.json"),
+        ],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stderr
 
 
 def test_cli_scores_the_hand_built_reference() -> None:

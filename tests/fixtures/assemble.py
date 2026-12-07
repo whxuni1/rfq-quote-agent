@@ -5,9 +5,9 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from decimal import Decimal
 
-from rfq_agent.eval.gold import GoldCase, GoldCostLine, GoldNreItem, GoldRisk
 from rfq_agent.schemas.cost import CostRollup, NRELine
 from rfq_agent.schemas.gates import GateDecision, GateType, ReviewDecision
+from rfq_agent.schemas.gold import GoldCase, GoldCostLine, GoldNreItem, GoldRisk
 from rfq_agent.schemas.quote import (
     AssumptionsDoc,
     CostBreakdownLine,
@@ -199,7 +199,9 @@ def build_gold(spec: CaseSpec, quote: QuoteDraft) -> GoldCase:
         cost_lines.append(
             GoldCostLine(
                 line_no=row.line_no,
+                qty_per=actual.qty_per,
                 unit_price=actual.unit_price,
+                extended_price=actual.extended_price,
                 rel_tolerance=PRICE_TOLERANCE,
                 part_desc_contains=contains,
             )

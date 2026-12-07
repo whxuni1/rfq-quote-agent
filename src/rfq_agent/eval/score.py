@@ -11,8 +11,8 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from rfq_agent.eval.gold import GoldCase, GoldCostLine, GoldNreItem, GoldRisk
 from rfq_agent.schemas.gates import GateType
+from rfq_agent.schemas.gold import GoldCase, GoldCostLine, GoldNreItem, GoldRisk
 from rfq_agent.schemas.money import quantize_money
 from rfq_agent.schemas.quote import CostBreakdownLine, QuoteDraft
 from rfq_agent.schemas.risk import RiskItem
@@ -352,6 +352,16 @@ def _check_cost_line(
                 message=f"line {actual.line_no} currency {actual.currency} != {currency}",
             )
         )
+    if not _within_rel(actual.qty_per, expected.qty_per, expected.rel_tolerance):
+        failures.append(
+            CheckFailure(
+                check="cost_line_qty",
+                message=(
+                    f"line {actual.line_no} qty_per {actual.qty_per} "
+                    f"is outside ±{expected.rel_tolerance} relative of {expected.qty_per}"
+                ),
+            )
+        )
     if not _within_rel(actual.unit_price, expected.unit_price, expected.rel_tolerance):
         failures.append(
             CheckFailure(
@@ -359,6 +369,16 @@ def _check_cost_line(
                 message=(
                     f"line {actual.line_no} unit_price {actual.unit_price} "
                     f"is outside ±{expected.rel_tolerance} relative of {expected.unit_price}"
+                ),
+            )
+        )
+    if not _within_rel(actual.extended_price, expected.extended_price, expected.rel_tolerance):
+        failures.append(
+            CheckFailure(
+                check="cost_line_extended_price",
+                message=(
+                    f"line {actual.line_no} extended_price {actual.extended_price} "
+                    f"is outside ±{expected.rel_tolerance} relative of {expected.extended_price}"
                 ),
             )
         )

@@ -21,25 +21,33 @@
   "cost_lines": [
     {
       "line_no": "0",
+      "qty_per": "1",
       "unit_price": "6.0969",
+      "extended_price": "6.0969",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "10",
+      "qty_per": "1",
       "unit_price": "2.1168",
+      "extended_price": "2.1168",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     },
     {
       "line_no": "20",
+      "qty_per": "1",
       "unit_price": "3.2400",
+      "extended_price": "3.2400",
       "rel_tolerance": "0.02",
       "part_desc_contains": "Software runtime license"
     },
     {
       "line_no": "30",
+      "qty_per": "1",
       "unit_price": "0.4401",
+      "extended_price": "0.4401",
       "rel_tolerance": "0.02",
       "part_desc_contains": null
     }

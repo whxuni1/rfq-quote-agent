@@ -17,7 +17,7 @@ pip install -r requirements.txt
 pytest tests/eval
 ```
 
-Score one hand-built quote against its gold file:
+`requirements.txt` installs this repository in editable mode, so `rfq_agent` imports without a manual `PYTHONPATH`. Score one hand-built quote against its gold file:
 
 ```bash
 python -m rfq_agent.eval.score \
@@ -39,7 +39,7 @@ Each case is a bid package (`rfq.pdf`, `bom.xlsx`, `spec.txt`, `package.json`) p
 
 | Check | Rule |
 | --- | --- |
-| `piece_price`, `nre_total`, leaf `unit_price`, should-cost `piece_cost` | relative tolerance 2% |
+| `piece_price`, `nre_total`, leaf `unit_price`, `qty_per`, `extended_price`, should-cost `piece_cost` | relative tolerance 2% |
 | `total_project_value` | relative tolerance 5% |
 | Risks | required category, severity, line, and description substring |
 | Gates | the set of `GateType` values on `review_trail` decisions |
