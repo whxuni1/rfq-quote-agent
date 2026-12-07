@@ -1,0 +1,18 @@
+case_id: "case01_simple_pcba"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic simple PCBA and housing"
+covers:
+  - "simple_pcba"
+  - "no_gate"
+summary: "Simple PCBA plus aluminum housing. Standard commercial terms, no single-source SoC/display/camera, no lead time over 26 weeks, and no human gate."
+gates_must_fire: []
+gates_must_not_fire:
+  - "MARGIN_FLOOR_BREACH"
+  - "SINGLE_SOURCE_CRITICAL"
+  - "SPEC_GAP_HIGH"
+  - "NRE_SCOPE_LARGE"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"

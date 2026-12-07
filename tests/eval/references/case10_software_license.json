@@ -1,0 +1,106 @@
+{
+  "rfq_id": "SYN-10",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic controller with a software runtime license",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 7.0114 USD; should-cost piece 6.0969 USD; NRE 17000.0000 USD; project value 748628.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Warranty: 36 months or 100000 km. Liability cap: 100 percent of contract value.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic controller with a software license line",
+        "qty_per": "1",
+        "unit_price": "6.0969",
+        "extended_price": "6.0969",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "Controller PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.1168",
+        "extended_price": "2.1168",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Software runtime license (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.2400",
+        "extended_price": "3.2400",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Connector (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.4401",
+        "extended_price": "0.4401",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "software_license",
+        "description": "One-time integration of the synthetic runtime license.",
+        "cost": "12000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "validation",
+        "description": "Controller validation (synthetic).",
+        "cost": "5000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "4.8500",
+      "processing_total": "0.4500",
+      "overhead_total": "0.0675",
+      "supplier_margin_total": "0.4294",
+      "logistics_total": "0.3000",
+      "nre_total": "17000.0000",
+      "piece_price_total": "6.0969",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [],
+    "critical_count": 0,
+    "high_count": 0
+  },
+  "assumptions": {
+    "engineering": [
+      "Per-unit software runtime license is a fixture-defined BOM line, separate from the one-time software license integration NRE."
+    ],
+    "procurement": [
+      "No single-source critical part and no lead time over 26 weeks."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 30000. Project life 4 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Commercial clauses match the lab standard."
+    ]
+  },
+  "exceptions": [],
+  "review_trail": [],
+  "nre_total": "17000.0000",
+  "piece_price": "7.0114",
+  "total_project_value": "748628.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

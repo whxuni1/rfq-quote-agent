@@ -1,0 +1,36 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case02_cockpit_core
+Project: Synthetic cockpit core board
+Customer field: SYNTHETIC
+
+Scope
+Cockpit core board with SoC, DRAM, NAND, display, in-cabin camera, microphone, Wi-Fi, and heatsink.
+
+Silicon
+The SoC line is single source. Lead time on that line is 32 weeks. The figure 45.00 USD material is the lab stand-in, using the example base in the tool-layer task, not a vendor quote.
+
+Memory
+Customer text asks for DDR5-6400. The BOM attribute speed_mbps is 4800.
+
+Display
+The display module line is single source. Lead time is 24 weeks.
+
+Volume
+Annual volume 50000. Peak monthly volume 6000. Project life 5 years. Currency USD.
+
+Commercial
+DDP, warranty 48 months or 100000 km, liability cap 150 percent of contract value.
+
+Commercial clauses
+Delivery: DDP to the unnamed receiving dock.
+Warranty: 48 months or 100000 km.
+Liability cap: 150 percent of contract value.
+Payment: net 60 days.
+
+Drawing references
+DWG-SYN-02 synthetic-cockpit-core.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.

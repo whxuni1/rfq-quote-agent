@@ -2,6 +2,8 @@
 
 Status: TODO
 
+评测实验室（fixtures、gold、QuoteDraft scorer）已落地，见 README「Bid agent evaluation lab」。端到端 `run_rfq` 与 mock LLM 仍未实现，本任务保持 TODO。
+
 ## 目标
 建立 3 个端到端 fixture + 金样例比对，作为整个项目 DoD 门槛。Codex 必须先建 fixture 再跑 eval，确保 pipeline 端到端可运行。
 

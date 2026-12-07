@@ -1,0 +1,17 @@
+case_id: "case03_adas_camera"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic ADAS front camera"
+covers:
+  - "adas_camera"
+summary: "ADAS front camera sample. The spec asks for 8MP and 120 dB HDR; the imager line is 4MP, single source, and has no AEC-Q100 attribute. The imager is class CAMERA so the written single-source gate applies."
+gates_must_fire:
+  - "SPEC_GAP_HIGH"
+  - "SINGLE_SOURCE_CRITICAL"
+gates_must_not_fire:
+  - "MARGIN_FLOOR_BREACH"
+  - "NRE_SCOPE_LARGE"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"

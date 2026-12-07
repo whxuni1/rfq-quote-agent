@@ -1,0 +1,30 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case04_missing_aec_q
+Project: Synthetic board with a missing AEC-Q attribute
+Customer field: SYNTHETIC
+
+Scope
+Small control board: MCU, PCB, and connector.
+
+Quality
+The MCU shall be AEC-Q100 Grade 1. The MCU BOM line has no AEC-Q100 attribute.
+
+Volume
+Annual volume 10000. Peak monthly volume 1000. Project life 3 years. Currency USD.
+
+Commercial
+Standard FCA, net 60, 36 month warranty, liability cap 100 percent.
+
+Commercial clauses
+Incoterms: FCA at the factory.
+Payment: net 60 days.
+Warranty: 36 months or 100000 km.
+Liability cap: 100 percent of contract value.
+
+Drawing references
+DWG-SYN-04 synthetic-mcu-board.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.

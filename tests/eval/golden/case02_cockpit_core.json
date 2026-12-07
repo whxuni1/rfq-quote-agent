@@ -1,0 +1,360 @@
+{
+  "case_id": "case02_cockpit_core",
+  "synthetic": true,
+  "summary": "Cockpit core sample: single-source SoC and display, SoC lead time 32 weeks, DDR5-4800 against a 6400 request, warranty 48 months, liability cap 150 percent, DDP, and a 5 percent margin below the 8 percent floor. NRE includes a software license and stays under 500000 USD.",
+  "covers": [
+    "cockpit_core"
+  ],
+  "currency": "USD",
+  "piece_price": "119.5824",
+  "piece_price_rel_tolerance": "0.02",
+  "piece_cost": "113.8880",
+  "piece_cost_rel_tolerance": "0.02",
+  "nre_total": "180000.0000",
+  "nre_rel_tolerance": "0.02",
+  "total_project_value": "28652000.0000",
+  "total_project_value_rel_tolerance": "0.05",
+  "annual_volume": "50000",
+  "project_life_years": 5,
+  "proposed_margin": "0.05",
+  "total_basis": "nre_total + piece_cost * annual_volume * project_life_years",
+  "cost_lines": [
+    {
+      "line_no": "0",
+      "unit_price": "113.8880",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "100",
+      "unit_price": "51.0440",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "110",
+      "unit_price": "4.9842",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "120",
+      "unit_price": "3.5554",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "130",
+      "unit_price": "1.6362",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "140",
+      "unit_price": "3.3372",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "300",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "301",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "302",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "303",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "304",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "305",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "306",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "307",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "308",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "309",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "310",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "311",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "312",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "313",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "314",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "315",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "316",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "317",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "318",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "319",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "320",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "321",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "322",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "323",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "324",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "210",
+      "unit_price": "32.9056",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "220",
+      "unit_price": "1.2874",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "30",
+      "unit_price": "6.3126",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "40",
+      "unit_price": "0.4941",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "50",
+      "unit_price": "3.2103",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "60",
+      "unit_price": "2.2248",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "70",
+      "unit_price": "0.5481",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    }
+  ],
+  "nre_items": [
+    {
+      "item": "mold",
+      "cost": "80000.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "jig",
+      "cost": "25000.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "validation",
+      "cost": "45000.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "software_license",
+      "cost": "30000.0000",
+      "rel_tolerance": "0.02"
+    }
+  ],
+  "required_risks": [
+    {
+      "category": "SINGLE_SOURCE",
+      "severity": "critical",
+      "related_line_no": "100",
+      "description_contains": "SoC"
+    },
+    {
+      "category": "SINGLE_SOURCE",
+      "severity": "critical",
+      "related_line_no": "210",
+      "description_contains": "Display module"
+    },
+    {
+      "category": "LONG_LEAD",
+      "severity": "high",
+      "related_line_no": "100",
+      "description_contains": "32 weeks"
+    },
+    {
+      "category": "MARGIN",
+      "severity": "critical",
+      "related_line_no": null,
+      "description_contains": "0.05"
+    },
+    {
+      "category": "TERM_GAP",
+      "severity": "critical",
+      "related_line_no": null,
+      "description_contains": "150 percent"
+    },
+    {
+      "category": "TERM_GAP",
+      "severity": "medium",
+      "related_line_no": null,
+      "description_contains": "DDP"
+    },
+    {
+      "category": "TERM_GAP",
+      "severity": "high",
+      "related_line_no": null,
+      "description_contains": "48 months"
+    },
+    {
+      "category": "WARRANTY",
+      "severity": "high",
+      "related_line_no": null,
+      "description_contains": "48 months"
+    },
+    {
+      "category": "SPEC_GAP",
+      "severity": "medium",
+      "related_line_no": "110",
+      "description_contains": "DDR5-6400"
+    }
+  ],
+  "critical_count": 4,
+  "high_count": 3,
+  "min_risk_count": 9,
+  "gates_must_fire": [
+    "SINGLE_SOURCE_CRITICAL",
+    "TERM_GAP_CRITICAL",
+    "MARGIN_FLOOR_BREACH",
+    "WARRANTY_BEYOND_STANDARD"
+  ],
+  "gates_must_not_fire": [
+    "SPEC_GAP_HIGH",
+    "NRE_SCOPE_LARGE",
+    "INGESTION_AMBIGUITY_HIGH",
+    "DATA_MISSING"
+  ],
+  "review_trail_len": 1,
+  "required_assumption_substrings": [
+    "Synthetic fixture",
+    "Quote validity is 30 days.",
+    "32 weeks",
+    "DDR5-6400",
+    "software license"
+  ],
+  "required_exception_substrings": [
+    "Single-source SoC",
+    "margin floor",
+    "48 months",
+    "150 percent"
+  ],
+  "incomplete_reason": null,
+  "quote_validity_days": 30
+}

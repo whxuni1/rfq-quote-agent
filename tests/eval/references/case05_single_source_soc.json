@@ -1,0 +1,160 @@
+{
+  "rfq_id": "SYN-05",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic single-source SoC board",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 69.8103 USD; should-cost piece 60.7046 USD; NRE 20000.0000 USD; project value 9732736.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Warranty: 36 months or 100000 km. Liability cap: 100 percent of contract value.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic single-source SoC board",
+        "qty_per": "1",
+        "unit_price": "60.7046",
+        "extended_price": "60.7046",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "SoC, synthetic single-source stand-in",
+        "qty_per": "1",
+        "unit_price": "51.0440",
+        "extended_price": "51.0440",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "DDR5 memory (synthetic)",
+        "qty_per": "1",
+        "unit_price": "4.9842",
+        "extended_price": "4.9842",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Power management IC (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.2874",
+        "extended_price": "1.2874",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "40",
+        "part_desc": "SoC-board PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.3949",
+        "extended_price": "2.3949",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "50",
+        "part_desc": "Connector (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.4941",
+        "extended_price": "0.4941",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "jig",
+        "description": "SoC-board jig (synthetic).",
+        "cost": "5000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "validation",
+        "description": "Board validation (synthetic).",
+        "cost": "15000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "52.7000",
+      "processing_total": "1.1800",
+      "overhead_total": "0.1770",
+      "supplier_margin_total": "6.1476",
+      "logistics_total": "0.5000",
+      "nre_total": "20000.0000",
+      "piece_price_total": "60.7046",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [
+      {
+        "risk_id": "R-05-SOC",
+        "category": "SINGLE_SOURCE",
+        "severity": "critical",
+        "description": "SoC line is single source.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      },
+      {
+        "risk_id": "R-05-LEAD",
+        "category": "LONG_LEAD",
+        "severity": "high",
+        "description": "SoC lead time is 32 weeks, above 26 weeks.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      }
+    ],
+    "critical_count": 1,
+    "high_count": 1
+  },
+  "assumptions": {
+    "engineering": [
+      "The SoC is single source."
+    ],
+    "procurement": [
+      "SoC lead time is 32 weeks, above 26 weeks. No display or camera is single source."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 40000. Project life 4 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Commercial clauses match the lab standard."
+    ]
+  },
+  "exceptions": [
+    "Single-source SoC remains unresolved in this synthetic quote."
+  ],
+  "review_trail": [
+    {
+      "packet_id": "pkt-case05_single_source_soc",
+      "decisions": [
+        {
+          "gate_id": "SINGLE_SOURCE_CRITICAL",
+          "chosen_option": "\u63a5\u53d7\u5355\u6e90\u98ce\u9669",
+          "override": null,
+          "rationale": "Scripted review records the single-source SoC. The 32 week lead time is a risk and not a separate gate."
+        }
+      ],
+      "decided_by": "eval-lab-script",
+      "decided_at": "2026-01-15T00:00:00Z",
+      "notes": "Scripted eval-lab decision used to record which gates fired. Not a customer award."
+    }
+  ],
+  "nre_total": "20000.0000",
+  "piece_price": "69.8103",
+  "total_project_value": "9732736.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

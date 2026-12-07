@@ -1,0 +1,30 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case10_software_license
+Project: Synthetic controller with a software runtime license
+Customer field: SYNTHETIC
+
+Scope
+Controller PCB, a per-unit software runtime license, and a connector.
+
+License
+The license is a fixture-defined BOM line. It is not a vendor price list.
+
+Volume
+Annual volume 30000. Peak monthly volume 3000. Project life 4 years. Currency USD.
+
+Commercial
+Standard FCA, net 60, 36 month warranty, liability cap 100 percent.
+
+Commercial clauses
+Incoterms: FCA at the factory.
+Payment: net 60 days.
+Warranty: 36 months or 100000 km.
+Liability cap: 100 percent of contract value.
+
+Drawing references
+DWG-SYN-10 synthetic-controller.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.

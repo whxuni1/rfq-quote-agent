@@ -1,0 +1,17 @@
+case_id: "case09_incomplete_bom"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic camera package with a missing serializer"
+covers:
+  - "incomplete_bom"
+summary: "The spec requires a serializer and the BOM has none. A high ingestion ambiguity flag fires INGESTION_AMBIGUITY_HIGH, and the missing required part fires SPEC_GAP_HIGH. The imager is class SENSOR and is not single source."
+gates_must_fire:
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "SPEC_GAP_HIGH"
+gates_must_not_fire:
+  - "MARGIN_FLOOR_BREACH"
+  - "SINGLE_SOURCE_CRITICAL"
+  - "NRE_SCOPE_LARGE"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "DATA_MISSING"

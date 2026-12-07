@@ -1,0 +1,205 @@
+{
+  "rfq_id": "SYN-01",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic simple PCBA and housing",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 14.6737 USD; should-cost piece 12.7597 USD; NRE 7500.0000 USD; project value 773082.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Warranty: 36 months or 100000 km. Liability cap: 100 percent of contract value.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Finished PCBA with aluminum housing (synthetic)",
+        "qty_per": "1",
+        "unit_price": "12.7597",
+        "extended_price": "12.7597",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "Automotive MCU (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.9484",
+        "extended_price": "2.9484",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Power management IC (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.9261",
+        "extended_price": "0.9261",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Board connector 16-pin (synthetic)",
+        "qty_per": "2",
+        "unit_price": "0.4941",
+        "extended_price": "0.9882",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "40",
+        "part_desc": "Resistor 0402 (synthetic)",
+        "qty_per": "20",
+        "unit_price": "0.0034",
+        "extended_price": "0.0680",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "50",
+        "part_desc": "Resistor 0603 (synthetic)",
+        "qty_per": "10",
+        "unit_price": "0.0044",
+        "extended_price": "0.0440",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "60",
+        "part_desc": "Ceramic capacitor (synthetic)",
+        "qty_per": "16",
+        "unit_price": "0.0055",
+        "extended_price": "0.0880",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "70",
+        "part_desc": "Bulk capacitor (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0234",
+        "extended_price": "0.0936",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "80",
+        "part_desc": "4-layer PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.7928",
+        "extended_price": "1.7928",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "90",
+        "part_desc": "Aluminum housing (synthetic)",
+        "qty_per": "1",
+        "unit_price": "4.7736",
+        "extended_price": "4.7736",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "100",
+        "part_desc": "Screw M3 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0129",
+        "extended_price": "0.0516",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "110",
+        "part_desc": "Thermal pad (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.1868",
+        "extended_price": "0.1868",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "120",
+        "part_desc": "Product label (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.0331",
+        "extended_price": "0.0331",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "130",
+        "part_desc": "Shipping tray (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.1082",
+        "extended_price": "0.1082",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "140",
+        "part_desc": "Power inductor (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.3073",
+        "extended_price": "0.3073",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "jig",
+        "description": "Assembly and test jig (synthetic).",
+        "cost": "1500.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "validation",
+        "description": "DV and PV validation (synthetic).",
+        "cost": "6000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "9.5540",
+      "processing_total": "1.6920",
+      "overhead_total": "0.2561",
+      "supplier_margin_total": "0.9076",
+      "logistics_total": "0.3500",
+      "nre_total": "7500.0000",
+      "piece_price_total": "12.7597",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [],
+    "critical_count": 0,
+    "high_count": 0
+  },
+  "assumptions": {
+    "engineering": [
+      "The mechanical scope is an aluminum housing and screws."
+    ],
+    "procurement": [
+      "No single-source SoC, display, or camera is on this BOM. Lead times are 14 weeks or less."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 20000. Project life 3 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Commercial clauses match the lab standard: FCA, net 60, 36 months, liability cap 100 percent."
+    ]
+  },
+  "exceptions": [],
+  "review_trail": [],
+  "nre_total": "7500.0000",
+  "piece_price": "14.6737",
+  "total_project_value": "773082.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

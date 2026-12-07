@@ -1,0 +1,151 @@
+{
+  "case_id": "case01_simple_pcba",
+  "synthetic": true,
+  "summary": "Simple PCBA plus aluminum housing. Standard commercial terms, no single-source SoC/display/camera, no lead time over 26 weeks, and no human gate.",
+  "covers": [
+    "simple_pcba",
+    "no_gate"
+  ],
+  "currency": "USD",
+  "piece_price": "14.6737",
+  "piece_price_rel_tolerance": "0.02",
+  "piece_cost": "12.7597",
+  "piece_cost_rel_tolerance": "0.02",
+  "nre_total": "7500.0000",
+  "nre_rel_tolerance": "0.02",
+  "total_project_value": "773082.0000",
+  "total_project_value_rel_tolerance": "0.05",
+  "annual_volume": "20000",
+  "project_life_years": 3,
+  "proposed_margin": "0.15",
+  "total_basis": "nre_total + piece_cost * annual_volume * project_life_years",
+  "cost_lines": [
+    {
+      "line_no": "0",
+      "unit_price": "12.7597",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "10",
+      "unit_price": "2.9484",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "20",
+      "unit_price": "0.9261",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "30",
+      "unit_price": "0.4941",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "40",
+      "unit_price": "0.0034",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "50",
+      "unit_price": "0.0044",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "60",
+      "unit_price": "0.0055",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "70",
+      "unit_price": "0.0234",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "80",
+      "unit_price": "1.7928",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "90",
+      "unit_price": "4.7736",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "100",
+      "unit_price": "0.0129",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "110",
+      "unit_price": "0.1868",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "120",
+      "unit_price": "0.0331",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "130",
+      "unit_price": "0.1082",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "140",
+      "unit_price": "0.3073",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    }
+  ],
+  "nre_items": [
+    {
+      "item": "jig",
+      "cost": "1500.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "validation",
+      "cost": "6000.0000",
+      "rel_tolerance": "0.02"
+    }
+  ],
+  "required_risks": [],
+  "critical_count": 0,
+  "high_count": 0,
+  "min_risk_count": 0,
+  "gates_must_fire": [],
+  "gates_must_not_fire": [
+    "MARGIN_FLOOR_BREACH",
+    "SINGLE_SOURCE_CRITICAL",
+    "SPEC_GAP_HIGH",
+    "NRE_SCOPE_LARGE",
+    "WARRANTY_BEYOND_STANDARD",
+    "TERM_GAP_CRITICAL",
+    "INGESTION_AMBIGUITY_HIGH",
+    "DATA_MISSING"
+  ],
+  "review_trail_len": 0,
+  "required_assumption_substrings": [
+    "Synthetic fixture",
+    "Quote validity is 30 days.",
+    "aluminum housing",
+    "14 weeks or less"
+  ],
+  "required_exception_substrings": [],
+  "incomplete_reason": null,
+  "quote_validity_days": 30
+}

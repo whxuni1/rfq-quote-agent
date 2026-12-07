@@ -1,0 +1,87 @@
+{
+  "case_id": "case04_missing_aec_q",
+  "synthetic": true,
+  "summary": "The MCU requires AEC-Q100 and the BOM line has no such attribute. Required risk is AUTO_GRADE. No GateType exists for auto grade alone, so no gate fires.",
+  "covers": [
+    "missing_aec_q"
+  ],
+  "currency": "USD",
+  "piece_price": "4.7323",
+  "piece_price_rel_tolerance": "0.02",
+  "piece_cost": "4.1150",
+  "piece_cost_rel_tolerance": "0.02",
+  "nre_total": "4000.0000",
+  "nre_rel_tolerance": "0.02",
+  "total_project_value": "127450.0000",
+  "total_project_value_rel_tolerance": "0.05",
+  "annual_volume": "10000",
+  "project_life_years": 3,
+  "proposed_margin": "0.15",
+  "total_basis": "nre_total + piece_cost * annual_volume * project_life_years",
+  "cost_lines": [
+    {
+      "line_no": "0",
+      "unit_price": "4.1150",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "10",
+      "unit_price": "2.1303",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "20",
+      "unit_price": "1.3446",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "30",
+      "unit_price": "0.4401",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    }
+  ],
+  "nre_items": [
+    {
+      "item": "validation",
+      "cost": "4000.0000",
+      "rel_tolerance": "0.02"
+    }
+  ],
+  "required_risks": [
+    {
+      "category": "AUTO_GRADE",
+      "severity": "high",
+      "related_line_no": "10",
+      "description_contains": "AEC-Q100"
+    }
+  ],
+  "critical_count": 0,
+  "high_count": 1,
+  "min_risk_count": 1,
+  "gates_must_fire": [],
+  "gates_must_not_fire": [
+    "MARGIN_FLOOR_BREACH",
+    "SINGLE_SOURCE_CRITICAL",
+    "SPEC_GAP_HIGH",
+    "NRE_SCOPE_LARGE",
+    "WARRANTY_BEYOND_STANDARD",
+    "TERM_GAP_CRITICAL",
+    "INGESTION_AMBIGUITY_HIGH",
+    "DATA_MISSING"
+  ],
+  "review_trail_len": 0,
+  "required_assumption_substrings": [
+    "Synthetic fixture",
+    "Quote validity is 30 days.",
+    "AEC-Q100"
+  ],
+  "required_exception_substrings": [
+    "AEC-Q100"
+  ],
+  "incomplete_reason": null,
+  "quote_validity_days": 30
+}

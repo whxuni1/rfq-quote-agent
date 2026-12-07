@@ -1,0 +1,412 @@
+{
+  "synthetic": true,
+  "case_id": "case01_simple_pcba",
+  "rfq_id": "SYN-01",
+  "customer": "SYNTHETIC",
+  "project_name": "Synthetic simple PCBA and housing",
+  "received_at": "2026-01-15T00:00:00+00:00",
+  "spec_text": "SYNTHETIC BID PACKAGE\nThis document is a synthetic bid package for an offline evaluation lab.\nIt is not a customer RFQ. Numbers in the lab gold file are fixture-defined.\nDo not treat them as market prices or as evidence that a quote would win.\nCase: case01_simple_pcba\nProject: Synthetic simple PCBA and housing\nCustomer field: SYNTHETIC\n\nScope\nQuote a finished PCBA and an aluminum housing. The BOM has no SoC, display, or camera.\n\nQuality\nGrade-required electronics carry an AEC-Q100 Grade 1 attribute on the BOM line.\n\nVolume\nAnnual volume 20000. Peak monthly volume 2000. Project life 3 years. Currency USD.\n\nCommercial\nFCA factory, net 60 days, warranty 36 months or 100000 km, liability cap 100 percent.\n\nCommercial clauses\nIncoterms: FCA at the factory.\nPayment: net 60 days.\nWarranty: 36 months or 100000 km.\nLiability cap: 100 percent of contract value.\n\nDrawing references\nDWG-SYN-01 synthetic-pcba-outline.pdf revision A\n\nDrawing file bytes are not attached. The reference id is the input.\n",
+  "raw_files": [
+    "rfq.pdf",
+    "bom.xlsx",
+    "spec.txt"
+  ],
+  "drawing_refs": [
+    {
+      "ref_id": "DWG-SYN-01",
+      "file_name": "synthetic-pcba-outline.pdf",
+      "revision": "A",
+      "referenced_in_line_no": "0"
+    }
+  ],
+  "ambiguity_flags": [],
+  "bom": [
+    {
+      "line_no": "0",
+      "level": 0,
+      "parent_line_no": null,
+      "part_no": "SYN-ROOT",
+      "part_desc": "Finished PCBA with aluminum housing (synthetic)",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "build to print",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 0,
+      "attributes": {}
+    },
+    {
+      "line_no": "10",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-MCU-01",
+      "part_desc": "Automotive MCU (synthetic)",
+      "material_class": "MCU",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more mcu suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 12,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "20",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PMIC-01",
+      "part_desc": "Power management IC (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 14,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "30",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CONN-01",
+      "part_desc": "Board connector 16-pin (synthetic)",
+      "material_class": "CONNECTOR",
+      "qty_per": "2.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 10,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "40",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-RES-0402",
+      "part_desc": "Resistor 0402 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "20.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "50",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-RES-0603",
+      "part_desc": "Resistor 0603 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "10.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "60",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-0402",
+      "part_desc": "Ceramic capacitor (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "16.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "70",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-BULK",
+      "part_desc": "Bulk capacitor (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "80",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PCB-01",
+      "part_desc": "4-layer PCB (synthetic)",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "90",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-HSG-01",
+      "part_desc": "Aluminum housing (synthetic)",
+      "material_class": "HOUSING",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two housing shops",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 12,
+      "attributes": {}
+    },
+    {
+      "line_no": "100",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-SCR-01",
+      "part_desc": "Screw M3 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 4,
+      "attributes": {}
+    },
+    {
+      "line_no": "110",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-THM-01",
+      "part_desc": "Thermal pad (synthetic)",
+      "material_class": "THERMAL",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "120",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-LBL-01",
+      "part_desc": "Product label (synthetic)",
+      "material_class": "PACKAGING",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 2,
+      "attributes": {}
+    },
+    {
+      "line_no": "130",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PKG-01",
+      "part_desc": "Shipping tray (synthetic)",
+      "material_class": "PACKAGING",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 4,
+      "attributes": {}
+    },
+    {
+      "line_no": "140",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-IND-01",
+      "part_desc": "Power inductor (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 10,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    }
+  ],
+  "quote_intent": {
+    "project_type": "NPI+Mass",
+    "annual_volume": "20000",
+    "peak_monthly_volume": "2000",
+    "project_life_years": 3,
+    "currency": "USD",
+    "incoterm_target": "FCA",
+    "payment_terms_target": "Net 60",
+    "nre_scope": [
+      "jig",
+      "validation"
+    ],
+    "special_reqs": [],
+    "skip_agents": []
+  },
+  "commercial_clauses": [
+    "Incoterms: FCA at the factory.",
+    "Payment: net 60 days.",
+    "Warranty: 36 months or 100000 km.",
+    "Liability cap: 100 percent of contract value."
+  ],
+  "fixture_cost_basis": {
+    "note": "Lab-defined synthetic should-cost inputs. Not customer prices, not a supplier quote, and not a production commodity table.",
+    "overhead_rate_on_processing": "0.15",
+    "logistics": "0.3500",
+    "proposed_margin": "0.15",
+    "target_margin": "0.15",
+    "annual_volume": "20000",
+    "project_life_years": 3,
+    "nre": [
+      {
+        "item": "jig",
+        "description": "Assembly and test jig (synthetic).",
+        "cost": "1500.0000"
+      },
+      {
+        "item": "validation",
+        "description": "DV and PV validation (synthetic).",
+        "cost": "6000.0000"
+      }
+    ],
+    "leaves": [
+      {
+        "line_no": "10",
+        "qty_per": "1.0000",
+        "material_cost": "2.5000",
+        "processing_cost": "0.2000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "20",
+        "qty_per": "1.0000",
+        "material_cost": "0.8000",
+        "processing_cost": "0.0500",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "30",
+        "qty_per": "2.0000",
+        "material_cost": "0.4000",
+        "processing_cost": "0.0500",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "40",
+        "qty_per": "20.0000",
+        "material_cost": "0.0020",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "50",
+        "qty_per": "10.0000",
+        "material_cost": "0.0030",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "60",
+        "qty_per": "16.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "70",
+        "qty_per": "4.0000",
+        "material_cost": "0.0200",
+        "processing_cost": "0.0020",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "80",
+        "qty_per": "1.0000",
+        "material_cost": "1.2000",
+        "processing_cost": "0.4000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "90",
+        "qty_per": "1.0000",
+        "material_cost": "3.5000",
+        "processing_cost": "0.8000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "100",
+        "qty_per": "4.0000",
+        "material_cost": "0.0100",
+        "processing_cost": "0.0020",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "110",
+        "qty_per": "1.0000",
+        "material_cost": "0.1500",
+        "processing_cost": "0.0200",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "120",
+        "qty_per": "1.0000",
+        "material_cost": "0.0200",
+        "processing_cost": "0.0100",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "130",
+        "qty_per": "1.0000",
+        "material_cost": "0.0800",
+        "processing_cost": "0.0200",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "140",
+        "qty_per": "1.0000",
+        "material_cost": "0.2500",
+        "processing_cost": "0.0300",
+        "supplier_margin_rate": "0.08"
+      }
+    ]
+  }
+}

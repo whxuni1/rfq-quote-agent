@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 3 0 R >> >> >>
+endobj
+5 0 obj
+<< /Length 1613 >>
+stream
+BT
+/F1 9 Tf
+48 790 Td
+12 TL
+(SYNTHETIC BID PACKAGE) Tj
+T* (This document is a synthetic bid package for an offline evaluation lab.) Tj
+T* (It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.) Tj
+T* (Do not treat them as market prices or as evidence that a quote would win.) Tj
+T* (Case: case02_cockpit_core) Tj
+T* (Project: Synthetic cockpit core board) Tj
+T* (Customer field: SYNTHETIC) Tj
+T* () Tj
+T* (Scope) Tj
+T* (Cockpit core board with SoC, DRAM, NAND, display, in-cabin camera, microphone, Wi-Fi, and heats) Tj
+T* (ink.) Tj
+T* () Tj
+T* (Silicon) Tj
+T* (The SoC line is single source. Lead time on that line is 32 weeks. The figure 45.00 USD materia) Tj
+T* (l is the lab stand-in, using the example base in the tool-layer task, not a vendor quote.) Tj
+T* () Tj
+T* (Memory) Tj
+T* (Customer text asks for DDR5-6400. The BOM attribute speed_mbps is 4800.) Tj
+T* () Tj
+T* (Display) Tj
+T* (The display module line is single source. Lead time is 24 weeks.) Tj
+T* () Tj
+T* (Volume) Tj
+T* (Annual volume 50000. Peak monthly volume 6000. Project life 5 years. Currency USD.) Tj
+T* () Tj
+T* (Commercial) Tj
+T* (DDP, warranty 48 months or 100000 km, liability cap 150 percent of contract value.) Tj
+T* () Tj
+T* (Commercial clauses) Tj
+T* (Delivery: DDP to the unnamed receiving dock.) Tj
+T* (Warranty: 48 months or 100000 km.) Tj
+T* (Liability cap: 150 percent of contract value.) Tj
+T* (Payment: net 60 days.) Tj
+T* () Tj
+T* (Drawing references) Tj
+T* (DWG-SYN-02 synthetic-cockpit-core.pdf revision A) Tj
+T* () Tj
+T* (Drawing file bytes are not attached. The reference id is the input.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000185 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1976
+%%EOF

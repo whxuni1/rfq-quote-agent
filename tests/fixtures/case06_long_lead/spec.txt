@@ -1,0 +1,30 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case06_long_lead
+Project: Synthetic harness with a 30 week lead time
+Customer field: SYNTHETIC
+
+Scope
+Harness kit: custom harness, connectors, and a backshell.
+
+Lead time
+The harness line lead time is 30 weeks. Two qualified harness shops are named.
+
+Volume
+Annual volume 15000. Peak monthly volume 1500. Project life 3 years. Currency USD.
+
+Commercial
+Standard FCA, net 60, 36 month warranty, liability cap 100 percent.
+
+Commercial clauses
+Incoterms: FCA at the factory.
+Payment: net 60 days.
+Warranty: 36 months or 100000 km.
+Liability cap: 100 percent of contract value.
+
+Drawing references
+DWG-SYN-06 synthetic-harness.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.

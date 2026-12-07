@@ -1,0 +1,132 @@
+{
+  "rfq_id": "SYN-09",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic camera package with a missing serializer",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 17.3124 USD; should-cost piece 15.0543 USD; NRE 7000.0000 USD; project value 910258.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Warranty: 36 months or 100000 km. Liability cap: 100 percent of contract value.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic camera module with an incomplete BOM",
+        "qty_per": "1",
+        "unit_price": "15.0543",
+        "extended_price": "15.0543",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "Imager (synthetic)",
+        "qty_per": "1",
+        "unit_price": "8.9505",
+        "extended_price": "8.9505",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Lens (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.8610",
+        "extended_price": "3.8610",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Camera PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.7928",
+        "extended_price": "1.7928",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "validation",
+        "description": "Partial-camera validation (synthetic).",
+        "cost": "7000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "12.2000",
+      "processing_total": "1.1500",
+      "overhead_total": "0.1725",
+      "supplier_margin_total": "1.0818",
+      "logistics_total": "0.4500",
+      "nre_total": "7000.0000",
+      "piece_price_total": "15.0543",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [
+      {
+        "risk_id": "R-09-SPEC",
+        "category": "SPEC_GAP",
+        "severity": "high",
+        "description": "Serializer line is absent from the BOM.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "engineering"
+      }
+    ],
+    "critical_count": 0,
+    "high_count": 1
+  },
+  "assumptions": {
+    "engineering": [
+      "Required functions are imager, lens, and serializer. The serializer line is absent."
+    ],
+    "procurement": [
+      "The imager is class SENSOR, dual source, lead time 14 weeks."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 20000. Project life 3 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Commercial clauses match the lab standard."
+    ]
+  },
+  "exceptions": [
+    "Serializer line is absent from the BOM."
+  ],
+  "review_trail": [
+    {
+      "packet_id": "pkt-case09_incomplete_bom",
+      "decisions": [
+        {
+          "gate_id": "INGESTION_AMBIGUITY_HIGH",
+          "chosen_option": "\u5e26\u4f8b\u5916\u7ee7\u7eed\u62a5\u4ef7",
+          "override": null,
+          "rationale": "Scripted review continues with an exception for the missing serializer."
+        },
+        {
+          "gate_id": "SPEC_GAP_HIGH",
+          "chosen_option": "\u6309\u6211\u65b9\u80fd\u529b\u964d\u7ea7\u62a5\u4ef7\u5e76\u58f0\u660e",
+          "override": null,
+          "rationale": "Scripted review records the missing serializer as a high spec gap."
+        }
+      ],
+      "decided_by": "eval-lab-script",
+      "decided_at": "2026-01-15T00:00:00Z",
+      "notes": "Scripted eval-lab decision used to record which gates fired. Not a customer award."
+    }
+  ],
+  "nre_total": "7000.0000",
+  "piece_price": "17.3124",
+  "total_project_value": "910258.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

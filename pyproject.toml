@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfq-quote-agent"
+version = "0.1.0"
+description = "Automotive hardware RFQ quoting agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.6,<3"]
+
+[project.optional-dependencies]
+eval = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["rfq_agent"]
+mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+# E501: case rows are wide data tables. UP042: schema enums are `class X(str, Enum)`.
+ignore = ["E501", "UP042"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["rfq_agent", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/fixtures/build_fixtures.py" = ["E402"]

@@ -1,0 +1,30 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case01_simple_pcba
+Project: Synthetic simple PCBA and housing
+Customer field: SYNTHETIC
+
+Scope
+Quote a finished PCBA and an aluminum housing. The BOM has no SoC, display, or camera.
+
+Quality
+Grade-required electronics carry an AEC-Q100 Grade 1 attribute on the BOM line.
+
+Volume
+Annual volume 20000. Peak monthly volume 2000. Project life 3 years. Currency USD.
+
+Commercial
+FCA factory, net 60 days, warranty 36 months or 100000 km, liability cap 100 percent.
+
+Commercial clauses
+Incoterms: FCA at the factory.
+Payment: net 60 days.
+Warranty: 36 months or 100000 km.
+Liability cap: 100 percent of contract value.
+
+Drawing references
+DWG-SYN-01 synthetic-pcba-outline.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.

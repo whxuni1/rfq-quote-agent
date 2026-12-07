@@ -1,0 +1,17 @@
+case_id: "case07_large_nre"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic bracket with large tooling NRE"
+covers:
+  - "large_nre"
+summary: "Tooling plus validation NRE is 560000 USD, above the 500000 USD gate threshold. The only gate is NRE_SCOPE_LARGE."
+gates_must_fire:
+  - "NRE_SCOPE_LARGE"
+gates_must_not_fire:
+  - "MARGIN_FLOOR_BREACH"
+  - "SINGLE_SOURCE_CRITICAL"
+  - "SPEC_GAP_HIGH"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"

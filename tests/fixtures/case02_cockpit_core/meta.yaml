@@ -1,0 +1,17 @@
+case_id: "case02_cockpit_core"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic cockpit core board"
+covers:
+  - "cockpit_core"
+summary: "Cockpit core sample: single-source SoC and display, SoC lead time 32 weeks, DDR5-4800 against a 6400 request, warranty 48 months, liability cap 150 percent, DDP, and a 5 percent margin below the 8 percent floor. NRE includes a software license and stays under 500000 USD."
+gates_must_fire:
+  - "SINGLE_SOURCE_CRITICAL"
+  - "TERM_GAP_CRITICAL"
+  - "MARGIN_FLOOR_BREACH"
+  - "WARRANTY_BEYOND_STANDARD"
+gates_must_not_fire:
+  - "SPEC_GAP_HIGH"
+  - "NRE_SCOPE_LARGE"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"
