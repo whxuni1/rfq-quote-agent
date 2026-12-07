@@ -1,0 +1,102 @@
+{
+  "case_id": "case08_margin_floor",
+  "synthetic": true,
+  "summary": "Proposed margin is 5 percent. The floor used by the gate rule is 8 percent and the target is 15 percent, so MARGIN_FLOOR_BREACH fires under either reading. No other gate condition is present.",
+  "covers": [
+    "margin_floor"
+  ],
+  "currency": "USD",
+  "piece_price": "6.7797",
+  "piece_price_rel_tolerance": "0.02",
+  "piece_cost": "6.4569",
+  "piece_cost_rel_tolerance": "0.02",
+  "nre_total": "7500.0000",
+  "nre_rel_tolerance": "0.02",
+  "total_project_value": "394914.0000",
+  "total_project_value_rel_tolerance": "0.05",
+  "annual_volume": "20000",
+  "project_life_years": 3,
+  "proposed_margin": "0.05",
+  "total_basis": "nre_total + piece_cost * annual_volume * project_life_years",
+  "cost_lines": [
+    {
+      "line_no": "0",
+      "qty_per": "1",
+      "unit_price": "6.4569",
+      "extended_price": "6.4569",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "10",
+      "qty_per": "1",
+      "unit_price": "2.5996",
+      "extended_price": "2.5996",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "20",
+      "qty_per": "1",
+      "unit_price": "1.6227",
+      "extended_price": "1.6227",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "30",
+      "qty_per": "1",
+      "unit_price": "1.8846",
+      "extended_price": "1.8846",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    }
+  ],
+  "nre_items": [
+    {
+      "item": "jig",
+      "cost": "1500.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "validation",
+      "cost": "6000.0000",
+      "rel_tolerance": "0.02"
+    }
+  ],
+  "required_risks": [
+    {
+      "category": "MARGIN",
+      "severity": "critical",
+      "related_line_no": null,
+      "description_contains": "0.05"
+    }
+  ],
+  "critical_count": 1,
+  "high_count": 0,
+  "min_risk_count": 1,
+  "gates_must_fire": [
+    "MARGIN_FLOOR_BREACH"
+  ],
+  "gates_must_not_fire": [
+    "SINGLE_SOURCE_CRITICAL",
+    "SPEC_GAP_HIGH",
+    "NRE_SCOPE_LARGE",
+    "WARRANTY_BEYOND_STANDARD",
+    "TERM_GAP_CRITICAL",
+    "INGESTION_AMBIGUITY_HIGH",
+    "DATA_MISSING"
+  ],
+  "review_trail_len": 1,
+  "required_assumption_substrings": [
+    "Synthetic fixture",
+    "Quote validity is 30 days.",
+    "Proposed margin 0.05",
+    "Margin floor 0.08"
+  ],
+  "required_exception_substrings": [
+    "margin floor"
+  ],
+  "incomplete_reason": null,
+  "quote_validity_days": 30
+}

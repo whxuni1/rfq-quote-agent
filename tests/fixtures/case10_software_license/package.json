@@ -1,0 +1,154 @@
+{
+  "synthetic": true,
+  "case_id": "case10_software_license",
+  "rfq_id": "SYN-10",
+  "customer": "SYNTHETIC",
+  "project_name": "Synthetic controller with a software runtime license",
+  "received_at": "2026-01-15T00:00:00+00:00",
+  "spec_text": "SYNTHETIC BID PACKAGE\nThis document is a synthetic bid package for an offline evaluation lab.\nIt is not a customer RFQ. Numbers in the lab gold file are fixture-defined.\nDo not treat them as market prices or as evidence that a quote would win.\nCase: case10_software_license\nProject: Synthetic controller with a software runtime license\nCustomer field: SYNTHETIC\n\nScope\nController PCB, a per-unit software runtime license, and a connector.\n\nLicense\nThe license is a fixture-defined BOM line. It is not a vendor price list.\n\nVolume\nAnnual volume 30000. Peak monthly volume 3000. Project life 4 years. Currency USD.\n\nCommercial\nStandard FCA, net 60, 36 month warranty, liability cap 100 percent.\n\nCommercial clauses\nIncoterms: FCA at the factory.\nPayment: net 60 days.\nWarranty: 36 months or 100000 km.\nLiability cap: 100 percent of contract value.\n\nDrawing references\nDWG-SYN-10 synthetic-controller.pdf revision A\n\nDrawing file bytes are not attached. The reference id is the input.\n",
+  "raw_files": [
+    "rfq.pdf",
+    "bom.xlsx",
+    "spec.txt"
+  ],
+  "drawing_refs": [
+    {
+      "ref_id": "DWG-SYN-10",
+      "file_name": "synthetic-controller.pdf",
+      "revision": "A",
+      "referenced_in_line_no": "0"
+    }
+  ],
+  "ambiguity_flags": [],
+  "bom": [
+    {
+      "line_no": "0",
+      "level": 0,
+      "parent_line_no": null,
+      "part_no": "SYN-ROOT",
+      "part_desc": "Synthetic controller with a software license line",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "build to print",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 0,
+      "attributes": {}
+    },
+    {
+      "line_no": "10",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PCB-10",
+      "part_desc": "Controller PCB (synthetic)",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "20",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-SW-10",
+      "part_desc": "Software runtime license (synthetic)",
+      "material_class": "SOFTWARE",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "fixture-defined license",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 4,
+      "attributes": {}
+    },
+    {
+      "line_no": "30",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CONN-10",
+      "part_desc": "Connector (synthetic)",
+      "material_class": "CONNECTOR",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 10,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    }
+  ],
+  "quote_intent": {
+    "project_type": "NPI+Mass",
+    "annual_volume": "30000",
+    "peak_monthly_volume": "3000",
+    "project_life_years": 4,
+    "currency": "USD",
+    "incoterm_target": "FCA",
+    "payment_terms_target": "Net 60",
+    "nre_scope": [
+      "software_license",
+      "validation"
+    ],
+    "special_reqs": [],
+    "skip_agents": []
+  },
+  "commercial_clauses": [
+    "Incoterms: FCA at the factory.",
+    "Payment: net 60 days.",
+    "Warranty: 36 months or 100000 km.",
+    "Liability cap: 100 percent of contract value."
+  ],
+  "fixture_cost_basis": {
+    "note": "Lab-defined synthetic should-cost inputs. Not customer prices, not a supplier quote, and not a production commodity table.",
+    "overhead_rate_on_processing": "0.15",
+    "logistics": "0.3000",
+    "proposed_margin": "0.15",
+    "target_margin": "0.15",
+    "annual_volume": "30000",
+    "project_life_years": 4,
+    "nre": [
+      {
+        "item": "software_license",
+        "description": "One-time integration of the synthetic runtime license.",
+        "cost": "12000.0000"
+      },
+      {
+        "item": "validation",
+        "description": "Controller validation (synthetic).",
+        "cost": "5000.0000"
+      }
+    ],
+    "leaves": [
+      {
+        "line_no": "10",
+        "qty_per": "1.0000",
+        "material_cost": "1.5000",
+        "processing_cost": "0.4000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "20",
+        "qty_per": "1.0000",
+        "material_cost": "3.0000",
+        "processing_cost": "0.0000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "30",
+        "qty_per": "1.0000",
+        "material_cost": "0.3500",
+        "processing_cost": "0.0500",
+        "supplier_margin_rate": "0.08"
+      }
+    ]
+  }
+}

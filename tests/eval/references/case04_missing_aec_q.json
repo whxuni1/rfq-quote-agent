@@ -1,0 +1,111 @@
+{
+  "rfq_id": "SYN-04",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic board with a missing AEC-Q attribute",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 4.7323 USD; should-cost piece 4.1150 USD; NRE 4000.0000 USD; project value 127450.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Warranty: 36 months or 100000 km. Liability cap: 100 percent of contract value.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic control board missing an AEC-Q attribute",
+        "qty_per": "1",
+        "unit_price": "4.1150",
+        "extended_price": "4.1150",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "MCU without an AEC-Q attribute (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.1303",
+        "extended_price": "2.1303",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Control PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.3446",
+        "extended_price": "1.3446",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Connector (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.4401",
+        "extended_price": "0.4401",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "validation",
+        "description": "Electrical validation (synthetic).",
+        "cost": "4000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "3.0500",
+      "processing_total": "0.5000",
+      "overhead_total": "0.0750",
+      "supplier_margin_total": "0.2900",
+      "logistics_total": "0.2000",
+      "nre_total": "4000.0000",
+      "piece_price_total": "4.1150",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [
+      {
+        "risk_id": "R-04-AEC",
+        "category": "AUTO_GRADE",
+        "severity": "high",
+        "description": "MCU auto grade is required and the line has no AEC-Q100 attribute.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "engineering"
+      }
+    ],
+    "critical_count": 0,
+    "high_count": 1
+  },
+  "assumptions": {
+    "engineering": [
+      "The MCU is required to be AEC-Q100 Grade 1 and the BOM line has no AEC-Q100 attribute."
+    ],
+    "procurement": [
+      "The MCU is not single source and lead time is 12 weeks."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 10000. Project life 3 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Commercial clauses match the lab standard."
+    ]
+  },
+  "exceptions": [
+    "MCU is priced without an AEC-Q100 attribute."
+  ],
+  "review_trail": [],
+  "nre_total": "4000.0000",
+  "piece_price": "4.7323",
+  "total_project_value": "127450.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

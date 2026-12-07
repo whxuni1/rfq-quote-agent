@@ -1,0 +1,17 @@
+case_id: "case06_long_lead"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic harness with a 30 week lead time"
+covers:
+  - "long_lead"
+summary: "A custom harness has a 30 week lead time and two shops. Required risk is LONG_LEAD. Material class is HARNESS, so the single-source gate does not apply, and no gate fires."
+gates_must_fire: []
+gates_must_not_fire:
+  - "MARGIN_FLOOR_BREACH"
+  - "SINGLE_SOURCE_CRITICAL"
+  - "SPEC_GAP_HIGH"
+  - "NRE_SCOPE_LARGE"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"

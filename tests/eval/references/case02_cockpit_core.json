@@ -1,0 +1,564 @@
+{
+  "rfq_id": "SYN-02",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic cockpit core board",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 119.5824 USD; should-cost piece 113.8880 USD; NRE 180000.0000 USD; project value 28652000.0000 USD; validity 30 days.",
+    "key_terms_summary": "Delivery: DDP to the unnamed receiving dock. Warranty: 48 months or 100000 km. Liability cap: 150 percent of contract value. Payment: net 60 days.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic cockpit core assembly",
+        "qty_per": "1",
+        "unit_price": "113.8880",
+        "extended_price": "113.8880",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "Core board",
+        "qty_per": "1",
+        "unit_price": "65.1070",
+        "extended_price": "65.1070",
+        "currency": "USD",
+        "cost_basis": "rollup of child lines"
+      },
+      {
+        "line_no": "100",
+        "part_desc": "Cockpit SoC, synthetic SA8295-class stand-in",
+        "qty_per": "1",
+        "unit_price": "51.0440",
+        "extended_price": "51.0440",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "110",
+        "part_desc": "DDR5 memory (synthetic)",
+        "qty_per": "1",
+        "unit_price": "4.9842",
+        "extended_price": "4.9842",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "120",
+        "part_desc": "NAND flash (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.5554",
+        "extended_price": "3.5554",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "130",
+        "part_desc": "Power management IC (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.6362",
+        "extended_price": "1.6362",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "140",
+        "part_desc": "Core-board PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.3372",
+        "extended_price": "3.3372",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "300",
+        "part_desc": "Decoupling capacitor 1 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "301",
+        "part_desc": "Decoupling capacitor 2 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "302",
+        "part_desc": "Decoupling capacitor 3 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "303",
+        "part_desc": "Decoupling capacitor 4 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "304",
+        "part_desc": "Decoupling capacitor 5 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "305",
+        "part_desc": "Decoupling capacitor 6 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "306",
+        "part_desc": "Decoupling capacitor 7 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "307",
+        "part_desc": "Decoupling capacitor 8 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "308",
+        "part_desc": "Decoupling capacitor 9 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "309",
+        "part_desc": "Decoupling capacitor 10 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "310",
+        "part_desc": "Decoupling capacitor 11 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "311",
+        "part_desc": "Decoupling capacitor 12 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "312",
+        "part_desc": "Decoupling capacitor 13 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "313",
+        "part_desc": "Decoupling capacitor 14 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "314",
+        "part_desc": "Decoupling capacitor 15 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "315",
+        "part_desc": "Decoupling capacitor 16 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "316",
+        "part_desc": "Decoupling capacitor 17 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "317",
+        "part_desc": "Decoupling capacitor 18 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "318",
+        "part_desc": "Decoupling capacitor 19 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "319",
+        "part_desc": "Decoupling capacitor 20 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "320",
+        "part_desc": "Decoupling capacitor 21 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "321",
+        "part_desc": "Decoupling capacitor 22 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "322",
+        "part_desc": "Decoupling capacitor 23 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "323",
+        "part_desc": "Decoupling capacitor 24 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "324",
+        "part_desc": "Decoupling capacitor 25 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Display assembly",
+        "qty_per": "1",
+        "unit_price": "34.1930",
+        "extended_price": "34.1930",
+        "currency": "USD",
+        "cost_basis": "rollup of child lines"
+      },
+      {
+        "line_no": "210",
+        "part_desc": "Display module (synthetic)",
+        "qty_per": "1",
+        "unit_price": "32.9056",
+        "extended_price": "32.9056",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "220",
+        "part_desc": "Display driver (synthetic)",
+        "qty_per": "1",
+        "unit_price": "1.2874",
+        "extended_price": "1.2874",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "In-cabin camera (synthetic)",
+        "qty_per": "1",
+        "unit_price": "6.3126",
+        "extended_price": "6.3126",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "40",
+        "part_desc": "Microphone (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.4941",
+        "extended_price": "0.4941",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "50",
+        "part_desc": "Wi-Fi module (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.2103",
+        "extended_price": "3.2103",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "60",
+        "part_desc": "Heatsink (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.2248",
+        "extended_price": "2.2248",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "70",
+        "part_desc": "Board connector (synthetic)",
+        "qty_per": "2",
+        "unit_price": "0.5481",
+        "extended_price": "1.0962",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "mold",
+        "description": "Housing and heatsink mold (synthetic).",
+        "cost": "80000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "jig",
+        "description": "Board and display jig (synthetic).",
+        "cost": "25000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "validation",
+        "description": "DV, PV, and EMC validation (synthetic).",
+        "cost": "45000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "software_license",
+        "description": "One-time software license for the synthetic cockpit stack.",
+        "cost": "30000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "97.2000",
+      "processing_total": "3.7600",
+      "overhead_total": "0.5690",
+      "supplier_margin_total": "11.1090",
+      "logistics_total": "1.2500",
+      "nre_total": "180000.0000",
+      "piece_price_total": "113.8880",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [
+      {
+        "risk_id": "R-02-SOC",
+        "category": "SINGLE_SOURCE",
+        "severity": "critical",
+        "description": "SoC line is single source.",
+        "related_line_no": "100",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      },
+      {
+        "risk_id": "R-02-DISP",
+        "category": "SINGLE_SOURCE",
+        "severity": "critical",
+        "description": "Display module line is single source.",
+        "related_line_no": "210",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      },
+      {
+        "risk_id": "R-02-LEAD",
+        "category": "LONG_LEAD",
+        "severity": "high",
+        "description": "SoC lead time is 32 weeks, above 26 weeks.",
+        "related_line_no": "100",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      },
+      {
+        "risk_id": "R-02-MARGIN",
+        "category": "MARGIN",
+        "severity": "critical",
+        "description": "Proposed margin 0.05 is below the margin floor 0.08 and the target 0.15.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "finance"
+      },
+      {
+        "risk_id": "R-02-LIAB",
+        "category": "TERM_GAP",
+        "severity": "critical",
+        "description": "Liability cap of 150 percent exceeds the 100 percent standard.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "commercial"
+      },
+      {
+        "risk_id": "R-02-DDP",
+        "category": "TERM_GAP",
+        "severity": "medium",
+        "description": "Incoterm DDP is outside the FCA standard.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "commercial"
+      },
+      {
+        "risk_id": "R-02-TERM-W",
+        "category": "TERM_GAP",
+        "severity": "high",
+        "description": "Warranty term is 48 months against a 36 month standard.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "commercial"
+      },
+      {
+        "risk_id": "R-02-WAR",
+        "category": "WARRANTY",
+        "severity": "high",
+        "description": "Warranty is 48 months, beyond the 36 month standard.",
+        "related_line_no": null,
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "commercial"
+      },
+      {
+        "risk_id": "R-02-DDR",
+        "category": "SPEC_GAP",
+        "severity": "medium",
+        "description": "Customer asked for DDR5-6400. BOM speed_mbps is 4800.",
+        "related_line_no": "110",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "engineering"
+      }
+    ],
+    "critical_count": 4,
+    "high_count": 3
+  },
+  "assumptions": {
+    "engineering": [
+      "DDR5-6400 was requested. The BOM attribute speed_mbps is 4800, recorded as a medium spec gap. NRE includes a one-time software license."
+    ],
+    "procurement": [
+      "SoC lead time is 32 weeks. Display lead time is 24 weeks. Both the SoC and the display module are single source."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.05. Target margin 0.15. Margin floor 0.08. Annual volume 50000. Project life 5 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Customer clauses ask for DDP, warranty 48 months, and a liability cap of 150 percent."
+    ]
+  },
+  "exceptions": [
+    "Single-source SoC remains unresolved in this synthetic quote.",
+    "Proposed margin is below the margin floor.",
+    "Warranty is 48 months, beyond the 36 month standard.",
+    "Liability cap of 150 percent exceeds the 100 percent standard."
+  ],
+  "review_trail": [
+    {
+      "packet_id": "pkt-case02_cockpit_core",
+      "decisions": [
+        {
+          "gate_id": "SINGLE_SOURCE_CRITICAL",
+          "chosen_option": "\u63a5\u53d7\u5355\u6e90\u98ce\u9669",
+          "override": null,
+          "rationale": "Scripted review accepts the single-source SoC and display for this synthetic case."
+        },
+        {
+          "gate_id": "TERM_GAP_CRITICAL",
+          "chosen_option": "\u63a5\u53d7\u5ba2\u6237\u8d23\u4efb\u4e0a\u9650",
+          "override": null,
+          "rationale": "Scripted review records the 150 percent liability cap."
+        },
+        {
+          "gate_id": "MARGIN_FLOOR_BREACH",
+          "chosen_option": "\u63a5\u53d7\u4f4e margin \u5e76\u9644\u6761\u4ef6",
+          "override": null,
+          "rationale": "Scripted review records a 5 percent margin, below the 8 percent floor."
+        },
+        {
+          "gate_id": "WARRANTY_BEYOND_STANDARD",
+          "chosen_option": "\u63a5\u53d7\u8d85\u6807\u51c6\u4fdd\u4fee",
+          "override": null,
+          "rationale": "Scripted review records a 48 month warranty, above the 36 month standard."
+        }
+      ],
+      "decided_by": "eval-lab-script",
+      "decided_at": "2026-01-15T00:00:00Z",
+      "notes": "Scripted eval-lab decision used to record which gates fired. Not a customer award."
+    }
+  ],
+  "nre_total": "180000.0000",
+  "piece_price": "119.5824",
+  "total_project_value": "28652000.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

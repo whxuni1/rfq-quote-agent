@@ -1,0 +1,673 @@
+{
+  "synthetic": true,
+  "case_id": "case03_adas_camera",
+  "rfq_id": "SYN-03",
+  "customer": "SYNTHETIC",
+  "project_name": "Synthetic ADAS front camera",
+  "received_at": "2026-01-15T00:00:00+00:00",
+  "spec_text": "SYNTHETIC BID PACKAGE\nThis document is a synthetic bid package for an offline evaluation lab.\nIt is not a customer RFQ. Numbers in the lab gold file are fixture-defined.\nDo not treat them as market prices or as evidence that a quote would win.\nCase: case03_adas_camera\nProject: Synthetic ADAS front camera\nCustomer field: SYNTHETIC\n\nScope\nFront camera module: imager, ISP, serializer, lens, IR-cut, PCB, housing, and connector.\n\nImage performance\nRequired: 8MP and 120 dB HDR. The imager BOM line is 4MP and hdr_db 90.\n\nQuality\nThe imager line has no AEC-Q100 attribute.\n\nSource\nThe imager is single source. Material class is CAMERA.\n\nVolume\nAnnual volume 80000. Peak monthly volume 8000. Project life 5 years. Currency USD.\n\nCommercial\nWarranty is not stated by the package. The lab fills 36 months or 100000 km and a 100 percent liability cap.\n\nCommercial clauses\nIncoterms: FCA at the factory.\nPayment: net 60 days.\nLiability cap: 100 percent of contract value.\nImage requirement: 8MP and 120 dB HDR.\n\nDrawing references\nDWG-SYN-03 synthetic-adas-camera.pdf revision A\n\nDrawing file bytes are not attached. The reference id is the input.\n\nIngestion flags\nAMB-03 term_undefined low: Warranty months were not stated.\n",
+  "raw_files": [
+    "rfq.pdf",
+    "bom.xlsx",
+    "spec.txt"
+  ],
+  "drawing_refs": [
+    {
+      "ref_id": "DWG-SYN-03",
+      "file_name": "synthetic-adas-camera.pdf",
+      "revision": "A",
+      "referenced_in_line_no": "0"
+    }
+  ],
+  "ambiguity_flags": [
+    {
+      "flag_id": "AMB-03",
+      "category": "term_undefined",
+      "description": "Warranty months were not stated.",
+      "related_line_no": null,
+      "severity": "low"
+    }
+  ],
+  "bom": [
+    {
+      "line_no": "0",
+      "level": 0,
+      "parent_line_no": null,
+      "part_no": "SYN-ROOT",
+      "part_desc": "Synthetic ADAS front camera module",
+      "material_class": "CAMERA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "build to print",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 0,
+      "attributes": {}
+    },
+    {
+      "line_no": "10",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-IMG-01",
+      "part_desc": "Front camera imager, synthetic 4MP IMX-class stand-in",
+      "material_class": "CAMERA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "single nominated imager vendor",
+      "auto_grade_required": true,
+      "single_source_risk": true,
+      "lead_time_weeks": 20,
+      "attributes": {
+        "resolution_mp": "4",
+        "hdr_db": "90"
+      }
+    },
+    {
+      "line_no": "20",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-ISP-01",
+      "part_desc": "Image signal processor (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 14,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "30",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-SER-01",
+      "part_desc": "Serializer (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 16,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "40",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-LENS-01",
+      "part_desc": "Lens group (synthetic)",
+      "material_class": "OPTICS",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 18,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "50",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-IR-01",
+      "part_desc": "IR-cut filter (synthetic)",
+      "material_class": "OPTICS",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 12,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "60",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PCB-03",
+      "part_desc": "Camera PCB (synthetic)",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "70",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-HSG-03",
+      "part_desc": "Camera housing (synthetic)",
+      "material_class": "HOUSING",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two housing shops",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 14,
+      "attributes": {}
+    },
+    {
+      "line_no": "80",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CONN-03",
+      "part_desc": "Camera connector (synthetic)",
+      "material_class": "CONNECTOR",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 10,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "200",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-200",
+      "part_desc": "Decoupling capacitor 1 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "201",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-201",
+      "part_desc": "Decoupling capacitor 2 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "202",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-202",
+      "part_desc": "Decoupling capacitor 3 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "203",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-203",
+      "part_desc": "Decoupling capacitor 4 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "204",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-204",
+      "part_desc": "Decoupling capacitor 5 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "205",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-205",
+      "part_desc": "Decoupling capacitor 6 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "206",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-206",
+      "part_desc": "Decoupling capacitor 7 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "207",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-207",
+      "part_desc": "Decoupling capacitor 8 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "208",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-208",
+      "part_desc": "Decoupling capacitor 9 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "209",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-209",
+      "part_desc": "Decoupling capacitor 10 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "210",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-210",
+      "part_desc": "Decoupling capacitor 11 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "211",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-211",
+      "part_desc": "Decoupling capacitor 12 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "212",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-212",
+      "part_desc": "Decoupling capacitor 13 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "213",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-213",
+      "part_desc": "Decoupling capacitor 14 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "214",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-214",
+      "part_desc": "Decoupling capacitor 15 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "215",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-CAP-215",
+      "part_desc": "Decoupling capacitor 16 (synthetic)",
+      "material_class": "OTHER",
+      "qty_per": "4.0000",
+      "uom": "EA",
+      "source_hint": "open market",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 6,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    }
+  ],
+  "quote_intent": {
+    "project_type": "NPI+Mass",
+    "annual_volume": "80000",
+    "peak_monthly_volume": "8000",
+    "project_life_years": 5,
+    "currency": "USD",
+    "incoterm_target": "FCA",
+    "payment_terms_target": "Net 60",
+    "nre_scope": [
+      "tooling",
+      "jig",
+      "validation"
+    ],
+    "special_reqs": [],
+    "skip_agents": []
+  },
+  "commercial_clauses": [
+    "Incoterms: FCA at the factory.",
+    "Payment: net 60 days.",
+    "Liability cap: 100 percent of contract value.",
+    "Image requirement: 8MP and 120 dB HDR."
+  ],
+  "fixture_cost_basis": {
+    "note": "Lab-defined synthetic should-cost inputs. Not customer prices, not a supplier quote, and not a production commodity table.",
+    "overhead_rate_on_processing": "0.15",
+    "logistics": "0.8000",
+    "proposed_margin": "0.15",
+    "target_margin": "0.15",
+    "annual_volume": "80000",
+    "project_life_years": 5,
+    "nre": [
+      {
+        "item": "lens_tool",
+        "description": "Lens tool (synthetic).",
+        "cost": "40000.0000"
+      },
+      {
+        "item": "jig",
+        "description": "Camera assembly jig (synthetic).",
+        "cost": "8000.0000"
+      },
+      {
+        "item": "validation",
+        "description": "Optical and environmental validation (synthetic).",
+        "cost": "25000.0000"
+      }
+    ],
+    "leaves": [
+      {
+        "line_no": "10",
+        "qty_per": "1.0000",
+        "material_cost": "12.0000",
+        "processing_cost": "0.4000",
+        "supplier_margin_rate": "0.12"
+      },
+      {
+        "line_no": "20",
+        "qty_per": "1.0000",
+        "material_cost": "6.5000",
+        "processing_cost": "0.2000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "30",
+        "qty_per": "1.0000",
+        "material_cost": "3.2000",
+        "processing_cost": "0.1000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "40",
+        "qty_per": "1.0000",
+        "material_cost": "4.0000",
+        "processing_cost": "0.8000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "50",
+        "qty_per": "1.0000",
+        "material_cost": "0.7000",
+        "processing_cost": "0.1000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "60",
+        "qty_per": "1.0000",
+        "material_cost": "1.8000",
+        "processing_cost": "0.5000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "70",
+        "qty_per": "1.0000",
+        "material_cost": "2.4000",
+        "processing_cost": "0.6000",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "80",
+        "qty_per": "1.0000",
+        "material_cost": "0.5500",
+        "processing_cost": "0.0500",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "200",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "201",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "202",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "203",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "204",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "205",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "206",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "207",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "208",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "209",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "210",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "211",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "212",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "213",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "214",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      },
+      {
+        "line_no": "215",
+        "qty_per": "4.0000",
+        "material_cost": "0.0040",
+        "processing_cost": "0.0010",
+        "supplier_margin_rate": "0.05"
+      }
+    ]
+  }
+}

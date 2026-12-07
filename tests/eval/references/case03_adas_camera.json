@@ -1,0 +1,354 @@
+{
+  "rfq_id": "SYN-03",
+  "quote_letter": {
+    "to_customer": "SYNTHETIC",
+    "project_name": "Synthetic ADAS front camera",
+    "summary": "Synthetic evaluation quote. Figures are defined by the fixture, not taken from a customer award or a live price feed.",
+    "pricing_summary": "Proposed piece price 44.5141 USD; should-cost piece 38.7079 USD; NRE 73000.0000 USD; project value 15556160.0000 USD; validity 30 days.",
+    "key_terms_summary": "Incoterms: FCA at the factory. Payment: net 60 days. Liability cap: 100 percent of contract value. Image requirement: 8MP and 120 dB HDR.",
+    "validity": "30 days"
+  },
+  "cost_breakdown": {
+    "line_items": [
+      {
+        "line_no": "0",
+        "part_desc": "Synthetic ADAS front camera module",
+        "qty_per": "1",
+        "unit_price": "38.7079",
+        "extended_price": "38.7079",
+        "currency": "USD",
+        "cost_basis": "rollup of leaf should-cost plus logistics"
+      },
+      {
+        "line_no": "10",
+        "part_desc": "Front camera imager, synthetic 4MP IMX-class stand-in",
+        "qty_per": "1",
+        "unit_price": "13.9552",
+        "extended_price": "13.9552",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "20",
+        "part_desc": "Image signal processor (synthetic)",
+        "qty_per": "1",
+        "unit_price": "7.2684",
+        "extended_price": "7.2684",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "30",
+        "part_desc": "Serializer (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.5802",
+        "extended_price": "3.5802",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "40",
+        "part_desc": "Lens group (synthetic)",
+        "qty_per": "1",
+        "unit_price": "5.3136",
+        "extended_price": "5.3136",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "50",
+        "part_desc": "IR-cut filter (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.8802",
+        "extended_price": "0.8802",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "60",
+        "part_desc": "Camera PCB (synthetic)",
+        "qty_per": "1",
+        "unit_price": "2.5650",
+        "extended_price": "2.5650",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "70",
+        "part_desc": "Camera housing (synthetic)",
+        "qty_per": "1",
+        "unit_price": "3.3372",
+        "extended_price": "3.3372",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "80",
+        "part_desc": "Camera connector (synthetic)",
+        "qty_per": "1",
+        "unit_price": "0.6561",
+        "extended_price": "0.6561",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "200",
+        "part_desc": "Decoupling capacitor 1 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "201",
+        "part_desc": "Decoupling capacitor 2 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "202",
+        "part_desc": "Decoupling capacitor 3 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "203",
+        "part_desc": "Decoupling capacitor 4 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "204",
+        "part_desc": "Decoupling capacitor 5 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "205",
+        "part_desc": "Decoupling capacitor 6 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "206",
+        "part_desc": "Decoupling capacitor 7 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "207",
+        "part_desc": "Decoupling capacitor 8 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "208",
+        "part_desc": "Decoupling capacitor 9 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "209",
+        "part_desc": "Decoupling capacitor 10 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "210",
+        "part_desc": "Decoupling capacitor 11 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "211",
+        "part_desc": "Decoupling capacitor 12 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "212",
+        "part_desc": "Decoupling capacitor 13 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "213",
+        "part_desc": "Decoupling capacitor 14 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "214",
+        "part_desc": "Decoupling capacitor 15 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      },
+      {
+        "line_no": "215",
+        "part_desc": "Decoupling capacitor 16 (synthetic)",
+        "qty_per": "4",
+        "unit_price": "0.0055",
+        "extended_price": "0.0220",
+        "currency": "USD",
+        "cost_basis": "fixture-defined should-cost"
+      }
+    ],
+    "nre_items": [
+      {
+        "item": "lens_tool",
+        "description": "Lens tool (synthetic).",
+        "cost": "40000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "jig",
+        "description": "Camera assembly jig (synthetic).",
+        "cost": "8000.0000",
+        "currency": "USD",
+        "one_time": true
+      },
+      {
+        "item": "validation",
+        "description": "Optical and environmental validation (synthetic).",
+        "cost": "25000.0000",
+        "currency": "USD",
+        "one_time": true
+      }
+    ],
+    "rollup": {
+      "material_total": "31.4060",
+      "processing_total": "2.8140",
+      "overhead_total": "0.4253",
+      "supplier_margin_total": "3.2626",
+      "logistics_total": "0.8000",
+      "nre_total": "73000.0000",
+      "piece_price_total": "38.7079",
+      "currency": "USD"
+    }
+  },
+  "risk_register": {
+    "items": [
+      {
+        "risk_id": "R-03-SPEC",
+        "category": "SPEC_GAP",
+        "severity": "high",
+        "description": "Customer requires 8MP and 120 dB HDR. The imager is 4MP.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "engineering"
+      },
+      {
+        "risk_id": "R-03-SRC",
+        "category": "SINGLE_SOURCE",
+        "severity": "critical",
+        "description": "Imager line is single source and material class CAMERA.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "procurement"
+      },
+      {
+        "risk_id": "R-03-AEC",
+        "category": "AUTO_GRADE",
+        "severity": "high",
+        "description": "Imager has no AEC-Q100 attribute.",
+        "related_line_no": "10",
+        "mitigation": "Recorded for the scripted eval-lab reviewer.",
+        "owner_agent": "engineering"
+      }
+    ],
+    "critical_count": 1,
+    "high_count": 2
+  },
+  "assumptions": {
+    "engineering": [
+      "Customer image requirement is 8MP and 120 dB HDR. The imager is 4MP and has no AEC-Q100 attribute."
+    ],
+    "procurement": [
+      "The imager is single source, material class CAMERA, lead time 20 weeks."
+    ],
+    "finance": [
+      "Synthetic fixture. Proposed margin 0.15. Target margin 0.15. Margin floor 0.08. Annual volume 80000. Project life 5 years."
+    ],
+    "commercial": [
+      "Quote validity is 30 days.",
+      "Unstated warranty is filled with the 36 month / 100000 km standard. That flag is low severity."
+    ]
+  },
+  "exceptions": [
+    "Quoted to the 4MP imager. The 8MP and 120 dB HDR requirement is not met.",
+    "Imager has no AEC-Q100 attribute."
+  ],
+  "review_trail": [
+    {
+      "packet_id": "pkt-case03_adas_camera",
+      "decisions": [
+        {
+          "gate_id": "SPEC_GAP_HIGH",
+          "chosen_option": "\u6309\u6211\u65b9\u80fd\u529b\u964d\u7ea7\u62a5\u4ef7\u5e76\u58f0\u660e",
+          "override": null,
+          "rationale": "Scripted review quotes the 4MP imager and records the 8MP gap."
+        },
+        {
+          "gate_id": "SINGLE_SOURCE_CRITICAL",
+          "chosen_option": "\u63a5\u53d7\u5355\u6e90\u98ce\u9669",
+          "override": null,
+          "rationale": "Scripted review records the single-source imager."
+        }
+      ],
+      "decided_by": "eval-lab-script",
+      "decided_at": "2026-01-15T00:00:00Z",
+      "notes": "Scripted eval-lab decision used to record which gates fired. Not a customer award."
+    }
+  ],
+  "nre_total": "73000.0000",
+  "piece_price": "44.5141",
+  "total_project_value": "15556160.0000",
+  "currency": "USD",
+  "quote_validity_days": 30,
+  "incomplete_reason": null,
+  "generated_at": "2026-01-15T00:00:00Z"
+}

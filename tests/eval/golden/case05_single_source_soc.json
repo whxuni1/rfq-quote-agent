@@ -1,0 +1,123 @@
+{
+  "case_id": "case05_single_source_soc",
+  "synthetic": true,
+  "summary": "Isolated single-source SoC. Lead time is 32 weeks, so LONG_LEAD is also required, but the only gate is SINGLE_SOURCE_CRITICAL. Margin, warranty, and liability stay standard.",
+  "covers": [
+    "single_source_soc"
+  ],
+  "currency": "USD",
+  "piece_price": "69.8103",
+  "piece_price_rel_tolerance": "0.02",
+  "piece_cost": "60.7046",
+  "piece_cost_rel_tolerance": "0.02",
+  "nre_total": "20000.0000",
+  "nre_rel_tolerance": "0.02",
+  "total_project_value": "9732736.0000",
+  "total_project_value_rel_tolerance": "0.05",
+  "annual_volume": "40000",
+  "project_life_years": 4,
+  "proposed_margin": "0.15",
+  "total_basis": "nre_total + piece_cost * annual_volume * project_life_years",
+  "cost_lines": [
+    {
+      "line_no": "0",
+      "qty_per": "1",
+      "unit_price": "60.7046",
+      "extended_price": "60.7046",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "10",
+      "qty_per": "1",
+      "unit_price": "51.0440",
+      "extended_price": "51.0440",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "20",
+      "qty_per": "1",
+      "unit_price": "4.9842",
+      "extended_price": "4.9842",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "30",
+      "qty_per": "1",
+      "unit_price": "1.2874",
+      "extended_price": "1.2874",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "40",
+      "qty_per": "1",
+      "unit_price": "2.3949",
+      "extended_price": "2.3949",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    },
+    {
+      "line_no": "50",
+      "qty_per": "1",
+      "unit_price": "0.4941",
+      "extended_price": "0.4941",
+      "rel_tolerance": "0.02",
+      "part_desc_contains": null
+    }
+  ],
+  "nre_items": [
+    {
+      "item": "jig",
+      "cost": "5000.0000",
+      "rel_tolerance": "0.02"
+    },
+    {
+      "item": "validation",
+      "cost": "15000.0000",
+      "rel_tolerance": "0.02"
+    }
+  ],
+  "required_risks": [
+    {
+      "category": "SINGLE_SOURCE",
+      "severity": "critical",
+      "related_line_no": "10",
+      "description_contains": "SoC"
+    },
+    {
+      "category": "LONG_LEAD",
+      "severity": "high",
+      "related_line_no": "10",
+      "description_contains": "32 weeks"
+    }
+  ],
+  "critical_count": 1,
+  "high_count": 1,
+  "min_risk_count": 2,
+  "gates_must_fire": [
+    "SINGLE_SOURCE_CRITICAL"
+  ],
+  "gates_must_not_fire": [
+    "MARGIN_FLOOR_BREACH",
+    "SPEC_GAP_HIGH",
+    "NRE_SCOPE_LARGE",
+    "WARRANTY_BEYOND_STANDARD",
+    "TERM_GAP_CRITICAL",
+    "INGESTION_AMBIGUITY_HIGH",
+    "DATA_MISSING"
+  ],
+  "review_trail_len": 1,
+  "required_assumption_substrings": [
+    "Synthetic fixture",
+    "Quote validity is 30 days.",
+    "32 weeks"
+  ],
+  "required_exception_substrings": [
+    "Single-source SoC"
+  ],
+  "incomplete_reason": null,
+  "quote_validity_days": 30
+}

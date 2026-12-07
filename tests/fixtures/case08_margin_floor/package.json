@@ -1,0 +1,154 @@
+{
+  "synthetic": true,
+  "case_id": "case08_margin_floor",
+  "rfq_id": "SYN-08",
+  "customer": "SYNTHETIC",
+  "project_name": "Synthetic quote below the margin floor",
+  "received_at": "2026-01-15T00:00:00+00:00",
+  "spec_text": "SYNTHETIC BID PACKAGE\nThis document is a synthetic bid package for an offline evaluation lab.\nIt is not a customer RFQ. Numbers in the lab gold file are fixture-defined.\nDo not treat them as market prices or as evidence that a quote would win.\nCase: case08_margin_floor\nProject: Synthetic quote below the margin floor\nCustomer field: SYNTHETIC\n\nScope\nSmall PCBA and cover. No SoC, display, or camera.\n\nPrice basis\nThe lab sets proposed margin at 5 percent against an 8 percent floor and a 15 percent target.\n\nVolume\nAnnual volume 20000. Peak monthly volume 2000. Project life 3 years. Currency USD.\n\nCommercial\nStandard FCA, net 60, 36 month warranty, liability cap 100 percent.\n\nCommercial clauses\nIncoterms: FCA at the factory.\nPayment: net 60 days.\nWarranty: 36 months or 100000 km.\nLiability cap: 100 percent of contract value.\n\nDrawing references\nDWG-SYN-08 synthetic-margin-board.pdf revision A\n\nDrawing file bytes are not attached. The reference id is the input.\n",
+  "raw_files": [
+    "rfq.pdf",
+    "bom.xlsx",
+    "spec.txt"
+  ],
+  "drawing_refs": [
+    {
+      "ref_id": "DWG-SYN-08",
+      "file_name": "synthetic-margin-board.pdf",
+      "revision": "A",
+      "referenced_in_line_no": "0"
+    }
+  ],
+  "ambiguity_flags": [],
+  "bom": [
+    {
+      "line_no": "0",
+      "level": 0,
+      "parent_line_no": null,
+      "part_no": "SYN-ROOT",
+      "part_desc": "Synthetic board quoted below the margin floor",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "build to print",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 0,
+      "attributes": {}
+    },
+    {
+      "line_no": "10",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-MCU-08",
+      "part_desc": "MCU (synthetic)",
+      "material_class": "MCU",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more mcu suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 12,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "20",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-PCB-08",
+      "part_desc": "PCB (synthetic)",
+      "material_class": "PCBA",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": true,
+      "single_source_risk": false,
+      "lead_time_weeks": 8,
+      "attributes": {
+        "aec_q100": "Grade 1"
+      }
+    },
+    {
+      "line_no": "30",
+      "level": 1,
+      "parent_line_no": "0",
+      "part_no": "SYN-HSG-08",
+      "part_desc": "Cover (synthetic)",
+      "material_class": "HOUSING",
+      "qty_per": "1.0000",
+      "uom": "EA",
+      "source_hint": "two or more catalog suppliers",
+      "auto_grade_required": false,
+      "single_source_risk": false,
+      "lead_time_weeks": 12,
+      "attributes": {}
+    }
+  ],
+  "quote_intent": {
+    "project_type": "NPI+Mass",
+    "annual_volume": "20000",
+    "peak_monthly_volume": "2000",
+    "project_life_years": 3,
+    "currency": "USD",
+    "incoterm_target": "FCA",
+    "payment_terms_target": "Net 60",
+    "nre_scope": [
+      "jig",
+      "validation"
+    ],
+    "special_reqs": [],
+    "skip_agents": []
+  },
+  "commercial_clauses": [
+    "Incoterms: FCA at the factory.",
+    "Payment: net 60 days.",
+    "Warranty: 36 months or 100000 km.",
+    "Liability cap: 100 percent of contract value."
+  ],
+  "fixture_cost_basis": {
+    "note": "Lab-defined synthetic should-cost inputs. Not customer prices, not a supplier quote, and not a production commodity table.",
+    "overhead_rate_on_processing": "0.15",
+    "logistics": "0.3500",
+    "proposed_margin": "0.05",
+    "target_margin": "0.15",
+    "annual_volume": "20000",
+    "project_life_years": 3,
+    "nre": [
+      {
+        "item": "jig",
+        "description": "Board jig (synthetic).",
+        "cost": "1500.0000"
+      },
+      {
+        "item": "validation",
+        "description": "Board validation (synthetic).",
+        "cost": "6000.0000"
+      }
+    ],
+    "leaves": [
+      {
+        "line_no": "10",
+        "qty_per": "1.0000",
+        "material_cost": "2.2000",
+        "processing_cost": "0.1800",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "20",
+        "qty_per": "1.0000",
+        "material_cost": "1.1000",
+        "processing_cost": "0.3500",
+        "supplier_margin_rate": "0.08"
+      },
+      {
+        "line_no": "30",
+        "qty_per": "1.0000",
+        "material_cost": "1.4000",
+        "processing_cost": "0.3000",
+        "supplier_margin_rate": "0.08"
+      }
+    ]
+  }
+}

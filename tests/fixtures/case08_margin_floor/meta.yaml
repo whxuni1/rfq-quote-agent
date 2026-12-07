@@ -1,0 +1,17 @@
+case_id: "case08_margin_floor"
+synthetic: true
+customer: "SYNTHETIC"
+project_name: "Synthetic quote below the margin floor"
+covers:
+  - "margin_floor"
+summary: "Proposed margin is 5 percent. The floor used by the gate rule is 8 percent and the target is 15 percent, so MARGIN_FLOOR_BREACH fires under either reading. No other gate condition is present."
+gates_must_fire:
+  - "MARGIN_FLOOR_BREACH"
+gates_must_not_fire:
+  - "SINGLE_SOURCE_CRITICAL"
+  - "SPEC_GAP_HIGH"
+  - "NRE_SCOPE_LARGE"
+  - "WARRANTY_BEYOND_STANDARD"
+  - "TERM_GAP_CRITICAL"
+  - "INGESTION_AMBIGUITY_HIGH"
+  - "DATA_MISSING"

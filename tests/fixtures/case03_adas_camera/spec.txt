@@ -1,0 +1,39 @@
+SYNTHETIC BID PACKAGE
+This document is a synthetic bid package for an offline evaluation lab.
+It is not a customer RFQ. Numbers in the lab gold file are fixture-defined.
+Do not treat them as market prices or as evidence that a quote would win.
+Case: case03_adas_camera
+Project: Synthetic ADAS front camera
+Customer field: SYNTHETIC
+
+Scope
+Front camera module: imager, ISP, serializer, lens, IR-cut, PCB, housing, and connector.
+
+Image performance
+Required: 8MP and 120 dB HDR. The imager BOM line is 4MP and hdr_db 90.
+
+Quality
+The imager line has no AEC-Q100 attribute.
+
+Source
+The imager is single source. Material class is CAMERA.
+
+Volume
+Annual volume 80000. Peak monthly volume 8000. Project life 5 years. Currency USD.
+
+Commercial
+Warranty is not stated by the package. The lab fills 36 months or 100000 km and a 100 percent liability cap.
+
+Commercial clauses
+Incoterms: FCA at the factory.
+Payment: net 60 days.
+Liability cap: 100 percent of contract value.
+Image requirement: 8MP and 120 dB HDR.
+
+Drawing references
+DWG-SYN-03 synthetic-adas-camera.pdf revision A
+
+Drawing file bytes are not attached. The reference id is the input.
+
+Ingestion flags
+AMB-03 term_undefined low: Warranty months were not stated.
